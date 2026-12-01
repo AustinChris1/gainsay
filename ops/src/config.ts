@@ -88,7 +88,8 @@ export function account(): PrivateKeyAccount {
 function rpc(chain: Chain): string {
   if (chain.id === BASE) return process.env.BASE_SEPOLIA_RPC ?? chain.rpcUrls.default.http[0];
   if (chain.id === UNI) return process.env.UNICHAIN_SEPOLIA_RPC ?? chain.rpcUrls.default.http[0];
-  return process.env.LASNA_RPC ?? chain.rpcUrls.default.http[0];
+  if (chain.id === 5318007) return process.env.LASNA_RPC ?? chain.rpcUrls.default.http[0];
+  return chain.rpcUrls.default.http[0];
 }
 
 export function clients(chain: Chain, acct = account()) {

@@ -2,8 +2,7 @@
 pragma solidity ^0.8.29;
 
 import { Test } from "forge-std/Test.sol";
-import { FullMath } from "@uniswap/v4-core/src/libraries/FullMath.sol";
-import { FixedPointMathLib } from "solmate/src/utils/FixedPointMathLib.sol";
+import { PriceMath } from "../../src/shared/PriceMath.sol";
 
 import { Comptroller } from "@compound/Comptroller.sol";
 import { CToken } from "@compound/CToken.sol";
@@ -190,14 +189,7 @@ abstract contract Fixture is Test {
         pure
         returns (uint160)
     {
-        // raw token1/token0, as a Q192 number
-        uint256 rawQ192;
-        if (assetIsToken0_) {
-            rawQ192 = FullMath.mulDiv(priceWad_ * 10 ** d1_, 1 << 192, 1e18 * 10 ** d0_);
-        } else {
-            rawQ192 = FullMath.mulDiv(1e18 * 10 ** d1_, 1 << 192, priceWad_ * 10 ** d0_);
-        }
-        return uint160(FixedPointMathLib.sqrt(rawQ192));
+        return PriceMath.toSqrtPriceX96(priceWad_, assetIsToken0_, d0_, d1_);
     }
 
     function _react(IReactive.LogRecord memory l_) internal {

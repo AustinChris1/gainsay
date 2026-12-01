@@ -2,6 +2,7 @@
 pragma solidity ^0.8.24;
 
 import { FullMath } from "@uniswap/v4-core/src/libraries/FullMath.sol";
+import { FixedPointMathLib } from "solmate/src/utils/FixedPointMathLib.sol";
 
 /// @title PriceMath
 /// @notice Converts a Uniswap v4 `sqrtPriceX96` into the asset's price in quote units, as an 18-decimal number.
@@ -31,5 +32,18 @@ library PriceMath {
             // human price of token1 in token0 = (1 / raw) * 10^(d1 - d0)
             return FullMath.mulDiv(Q128, WAD * 10 ** decimals1_, priceX128 * 10 ** decimals0_);
         }
+    }
+
+    /// @notice Inverse of `assetPriceWad`: the sqrtPriceX96 at which the asset trades at `priceWad_` quote.
+    function toSqrtPriceX96(uint256 priceWad_, bool assetIsToken0_, uint8 decimals0_, uint8 decimals1_)
+        internal
+        pure
+        returns (uint160)
+    {
+        // raw token1-per-token0 price as a Q192 number
+        uint256 rawQ192 = assetIsToken0_
+            ? FullMath.mulDiv(priceWad_ * 10 ** decimals1_, 1 << 192, WAD * 10 ** decimals0_)
+            : FullMath.mulDiv(WAD * 10 ** decimals1_, 1 << 192, priceWad_ * 10 ** decimals0_);
+        return uint160(FixedPointMathLib.sqrt(rawQ192));
     }
 }

@@ -9,10 +9,6 @@ optimizer_runs = 200
 via_ir = false
 fs_permissions = [{ access = "read-write", path = "./deployments" }]
 
-[profile.lasna]
-# Reactive contract only; kept on an older EVM target in case Lasna lacks Cancun opcodes.
-evm_version = "shanghai"
-
 [rpc_endpoints]
 base_sepolia = "${BASE_SEPOLIA_RPC}"
 unichain_sepolia = "${UNICHAIN_SEPOLIA_RPC}"

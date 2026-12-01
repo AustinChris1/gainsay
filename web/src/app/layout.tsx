@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: { default: "Gainsay: when the market gainsays the oracle, borrowing stops", template: "%s · Gainsay" },
   description:
     "A Reactive Network contract that compares a lending market's price feed with live Uniswap v4 pools on Base and Unichain, and pauses only the action that profits from the disagreement, on every chain, in about a second.",
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3100"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://gainsay-three.vercel.app"),
 };
 
 export const viewport: Viewport = { themeColor: "#0e1116" };

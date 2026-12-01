@@ -94,6 +94,22 @@ export async function depositToUnichain(eth: string) {
   await waitForBalance(unichainSepolia, before, "Unichain Sepolia");
 }
 
+/** Ethereum Sepolia ETH -> lREACT through Reactive's faucet (1 ETH = 100 lREACT, max 5 ETH per tx). */
+export async function reactFromSepolia(eth: string) {
+  const { pub, wallet } = clients(sepolia);
+  const hash = await wallet.writeContract({
+    address: "0x9b9BB25f1A81078C544C829c5EB7822d747Cf434",
+    abi: [{ type: "function", name: "request", stateMutability: "payable", inputs: [{ name: "receiver", type: "address" }], outputs: [] }],
+    functionName: "request",
+    args: [account().address],
+    value: parseEther(eth),
+    chain: sepolia,
+    account: wallet.account!,
+  });
+  await pub.waitForTransactionReceipt({ hash });
+  console.log(`faucet request https://sepolia.etherscan.io/tx/${hash} (${eth} ETH -> ~${Number(eth) * 100} lREACT)`);
+}
+
 export async function sepoliaBalance() {
   const { pub } = clients(sepolia);
   return formatEther(await pub.getBalance({ address: account().address }));

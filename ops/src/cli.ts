@@ -4,7 +4,7 @@ import { BASE, UNI, account, clients, lasna, lending, reactive } from "./config.
 import { baseSepolia, unichainSepolia } from "viem/chains";
 import { calm, cbEth, latency, prepare, rearm, resolv, wick, wrsEth } from "./scenarios.js";
 import { report } from "./report.js";
-import { depositToUnichain, relayToSepolia, sepoliaBalance } from "./bridge.js";
+import { depositToUnichain, reactFromSepolia, relayToSepolia, sepoliaBalance } from "./bridge.js";
 
 const BASE_SEPOLIA_LREACT_FAUCET = "0x2afaFD298b23b62760711756088F75B7409f5967";
 const SYSTEM = "0x8888888888888888888888888888888888888888";
@@ -53,6 +53,7 @@ const commands: Record<string, () => Promise<unknown>> = {
   "fund-react": () => fundReact(arg ?? "0.05"),
   "relay-sepolia": () => relayToSepolia(arg ?? "0.005"),
   "deposit-unichain": () => depositToUnichain(arg ?? "0.003"),
+  "react-from-sepolia": () => reactFromSepolia(arg ?? "0.5"),
   "fund-unichain": async () => {
     await relayToSepolia(arg ?? "0.005");
     const bal = Number(await sepoliaBalance());

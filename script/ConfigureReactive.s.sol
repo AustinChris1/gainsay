@@ -2,7 +2,7 @@
 pragma solidity ^0.8.29;
 
 import { Script, console2 } from "forge-std/Script.sol";
-import { SecondOpinionReactive } from "../src/reactive/SecondOpinionReactive.sol";
+import { GainsayReactive } from "../src/reactive/GainsayReactive.sol";
 
 /// @notice Step 3 (Lasna): subscribe the reactive contract to both chains' feeds and pools, and register both
 ///         guardians, from deployments/84532.json and deployments/1301.json.
@@ -11,11 +11,11 @@ contract ConfigureReactive is Script {
     uint8 internal constant LRT = 1;
     uint8 internal constant YUSD = 2;
 
-    SecondOpinionReactive internal rc;
+    GainsayReactive internal rc;
 
     function run() external {
         uint256 pk = vm.envUint("PRIVATE_KEY");
-        rc = SecondOpinionReactive(payable(vm.parseJsonAddress(vm.readFile("deployments/lasna.json"), ".reactive")));
+        rc = GainsayReactive(payable(vm.parseJsonAddress(vm.readFile("deployments/lasna.json"), ".reactive")));
 
         vm.startBroadcast(pk);
         rc.listAsset(LRT, "LRT");

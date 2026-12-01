@@ -24,11 +24,11 @@ import { PoolSwapTest } from "@uniswap/v4-core/src/test/PoolSwapTest.sol";
 import { PriceFeed } from "../src/origin/PriceFeed.sol";
 import { TestToken } from "../src/origin/TestToken.sol";
 import { FeedPriceOracle } from "../src/lending/FeedPriceOracle.sol";
-import { SecondOpinionGuardian, IComptrollerPauseGuardian } from "../src/guard/SecondOpinionGuardian.sol";
+import { GainsayGuardian, IComptrollerPauseGuardian } from "../src/guard/GainsayGuardian.sol";
 import { PriceMath } from "../src/shared/PriceMath.sol";
 
 /// @notice Deploys one lending chain: test tokens, Chainlink-style feeds, a Compound v2 market whose pause
-///         guardian is SecondOpinionGuardian, and LRT/USDC + YUSD/USDC pools on the chain's canonical v4 PoolManager.
+///         guardian is GainsayGuardian, and LRT/USDC + YUSD/USDC pools on the chain's canonical v4 PoolManager.
 ///
 /// env: PRIVATE_KEY, REACTIVE_ADDR, CALLBACK_PROXY, POOL_MANAGER, [GUARDIAN_FUNDING]
 contract DeployChain is Script {
@@ -55,7 +55,7 @@ contract DeployChain is Script {
     CErc20Immutable internal cUSDC;
     CErc20Immutable internal cLRT;
     CErc20Immutable internal cYUSD;
-    SecondOpinionGuardian internal guardian;
+    GainsayGuardian internal guardian;
     PoolModifyLiquidityTest internal lpRouter;
     PoolSwapTest internal swapRouter;
     PoolKey internal lrtKey;
@@ -80,9 +80,9 @@ contract DeployChain is Script {
     }
 
     function _tokensAndFeeds() internal {
-        usdc = new TestToken("USD Coin (Second Opinion test)", "USDC", 6);
-        lrt = new TestToken("Liquid Restaked ETH (Second Opinion test)", "LRT", 18);
-        yusd = new TestToken("Yield Dollar (Second Opinion test)", "YUSD", 18);
+        usdc = new TestToken("USD Coin (Gainsay test)", "USDC", 6);
+        lrt = new TestToken("Liquid Restaked ETH (Gainsay test)", "LRT", 18);
+        yusd = new TestToken("Yield Dollar (Gainsay test)", "YUSD", 18);
         usdc.mint(me, 100_000_000e6);
         lrt.mint(me, 100_000e18);
         yusd.mint(me, 100_000_000e18);
@@ -97,9 +97,9 @@ contract DeployChain is Script {
         comptroller = new Comptroller();
         irm = InterestRateModel(address(new WhitePaperInterestRateModel(0.02e18, 0.1e18)));
 
-        cUSDC = _cToken(address(usdc), 2e14, "soUSDC");
-        cLRT = _cToken(address(lrt), 2e26, "soLRT");
-        cYUSD = _cToken(address(yusd), 2e26, "soYUSD");
+        cUSDC = _cToken(address(usdc), 2e14, "gsUSDC");
+        cLRT = _cToken(address(lrt), 2e26, "gsLRT");
+        cYUSD = _cToken(address(yusd), 2e26, "gsYUSD");
 
         oracle.setFeed(address(cUSDC), address(fUSDC));
         oracle.setFeed(address(cLRT), address(fLRT));
@@ -130,7 +130,7 @@ contract DeployChain is Script {
     }
 
     function _guardian(address proxy_, address reactive_, uint256 funding_) internal {
-        guardian = new SecondOpinionGuardian{ value: funding_ }(
+        guardian = new GainsayGuardian{ value: funding_ }(
             IPayable(payable(proxy_)), reactive_, IComptrollerPauseGuardian(address(comptroller))
         );
         comptroller._setPauseGuardian(address(guardian));

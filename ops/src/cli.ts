@@ -72,7 +72,7 @@ const commands: Record<string, () => Promise<unknown>> = {
 
 const run = commands[cmd ?? ""];
 if (!run) {
-  console.log(`usage: pnpm so <${Object.keys(commands).join("|")}> [arg]`);
+  console.log(`usage: npx tsx src/cli.ts <${Object.keys(commands).join("|")}> [arg]`);
   process.exit(1);
 }
 run().catch((e) => {

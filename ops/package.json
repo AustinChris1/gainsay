@@ -1,9 +1,9 @@
 {
-  "name": "second-opinion-ops",
+  "name": "gainsay-ops",
   "private": true,
   "type": "module",
   "scripts": {
-    "so": "tsx src/cli.ts"
+    "gainsay": "tsx src/cli.ts"
   },
   "dependencies": {
     "dotenv": "^18.0.10",

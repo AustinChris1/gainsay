@@ -6,7 +6,7 @@ pragma solidity ^0.8.24;
 ///         (`latestRoundData`, `decimals`) and emits the same `AnswerUpdated` event that Chainlink's
 ///         AggregatorInterface emits, so a subscriber written against this feed works against a real one.
 /// @dev On a testnet nobody runs a real feed for our assets, so the operator posts answers. That is the
-///      only mocked component in Second Opinion: pools, markets and the reactive loop are all real.
+///      only mocked component in Gainsay: pools, markets and the reactive loop are all real.
 contract PriceFeed {
     /// @dev Identical to Chainlink's `AggregatorInterface.AnswerUpdated`.
     event AnswerUpdated(int256 indexed current, uint256 indexed roundId, uint256 updatedAt);

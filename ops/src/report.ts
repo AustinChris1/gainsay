@@ -81,7 +81,7 @@ export function report() {
     "",
     `Bad print at 05:44:55 UTC. A borrow is counted as blocked if it landed more than the p95 on-chain loop (${worstP95}s) after the print.`,
     "",
-    "| Time (UTC) | Seconds after print | Borrowed | With Second Opinion |",
+    "| Time (UTC) | Seconds after print | Borrowed | With Gainsay |",
     "|---|---|---|---|",
   );
   let blocked = 0;

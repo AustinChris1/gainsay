@@ -8,13 +8,13 @@ import { CTokenInterface } from "@compound/CTokenInterfaces.sol";
 import { AbstractPayer } from "@reactive/src/base/AbstractPayer.sol";
 import { AbstractCallback } from "@reactive/src/base/AbstractCallback.sol";
 
-import { SecondOpinionReactive } from "../src/reactive/SecondOpinionReactive.sol";
-import { SecondOpinionGuardian } from "../src/guard/SecondOpinionGuardian.sol";
+import { GainsayReactive } from "../src/reactive/GainsayReactive.sol";
+import { GainsayGuardian } from "../src/guard/GainsayGuardian.sol";
 import { Verdict, Rule } from "../src/shared/Verdict.sol";
 import { TestToken } from "../src/origin/TestToken.sol";
 
-/// @notice Each incident is replayed twice: once without Second Opinion (the attack works), once with it (it doesn't).
-contract SecondOpinionTest is Fixture {
+/// @notice Each incident is replayed twice: once without Gainsay (the attack works), once with it (it doesn't).
+contract GainsayTest is Fixture {
     // Moonwell forum post-mortem, 4 Nov 2025: 1 wrsETH reported as 1,649,934.60732 ETH.
     uint256 internal constant WRSETH_MULTIPLE_E5 = 164_993_460_732; // x 1e-5
 
@@ -141,7 +141,7 @@ contract SecondOpinionTest is Fixture {
         _yusdTrades(BASE, 0.73e18, 0xc1);
         assertEq(sys.requestCount(), 0, "a wick on one venue must not pause anything");
 
-        SecondOpinionReactive.Judgement memory j = rc.judge(YUSD);
+        GainsayReactive.Judgement memory j = rc.judge(YUSD);
         assertEq(j.freshVenues, 2);
         assertApproxEqRel(j.minMarketWad, 0.73e18, 1e12);
         assertApproxEqRel(j.maxMarketWad, 1.13e18, 1e12);

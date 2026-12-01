@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Deploys Second Opinion end to end:
-#   1. SecondOpinionReactive on Reactive Lasna
+# Deploys Gainsay end to end:
+#   1. GainsayReactive on Reactive Lasna
 #   2. Market + guardian + pools on Base Sepolia and Unichain Sepolia (guardians bound to step 1)
 #   3. Subscribes the reactive contract to both chains and registers both guardians
 set -euo pipefail
@@ -18,7 +18,7 @@ UNI_PM=0x00B036B58a818B1BC34d502D3fE730Db729e62AC
 json() { python -c "import json,sys;print(json.load(open(sys.argv[1]))[sys.argv[2]])" "$1" "$2"; }
 
 if [ ! -f deployments/lasna.json ]; then
-  echo "== 1/4 SecondOpinionReactive on Lasna"
+  echo "== 1/4 GainsayReactive on Lasna"
   forge script script/DeployReactive.s.sol --rpc-url "$LASNA_RPC" --broadcast --slow
 fi
 REACTIVE_ADDR=$(json deployments/lasna.json reactive)

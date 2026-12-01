@@ -18,9 +18,9 @@ interface IComptrollerPauseGuardian {
     function seizeGuardianPaused() external view returns (bool);
 }
 
-/// @title SecondOpinionGuardian
+/// @title GainsayGuardian
 /// @notice Callback contract on a lending chain. It holds the comptroller's `pauseGuardian` role and carries out
-///         vetoes from `SecondOpinionReactive`, pausing only the action that profits from the oracle being wrong:
+///         vetoes from `GainsayReactive`, pausing only the action that profits from the oracle being wrong:
 ///
 ///         OVERVALUED (oracle above market)
 ///           - mint paused on the asset's market, so cheaply bought collateral can't be posted;
@@ -33,7 +33,7 @@ interface IComptrollerPauseGuardian {
 ///           - borrow paused on the asset's market, so the underpriced asset can't be borrowed cheaply.
 ///
 ///         Unpausing is left to the comptroller admin, as Compound v2 requires.
-contract SecondOpinionGuardian is AbstractCallback {
+contract GainsayGuardian is AbstractCallback {
     IComptrollerPauseGuardian public immutable comptroller;
     address public immutable owner;
 

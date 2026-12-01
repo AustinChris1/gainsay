@@ -8,7 +8,7 @@ import { AbstractReactive } from "@reactive/src/base/AbstractReactive.sol";
 import { PriceMath } from "../shared/PriceMath.sol";
 import { Verdict, Rule } from "../shared/Verdict.sol";
 
-/// @title SecondOpinionReactive
+/// @title GainsayReactive
 /// @notice Runs on Reactive Network. Watches a lending market's price feeds and the live Uniswap v4 pools for the
 ///         same assets on several chains. When the feed and the pools disagree, it asks every registered
 ///         guardian, on every chain, to pause only the action that profits from the disagreement.
@@ -23,7 +23,7 @@ import { Verdict, Rule } from "../shared/Verdict.sol";
 ///           (a depeg, where one pool can be pushed but two on different chains are expensive to push).
 ///
 ///         Every evaluation emits `Checked`, including the ones that decide to do nothing.
-contract SecondOpinionReactive is AbstractReactive {
+contract GainsayReactive is AbstractReactive {
     // ---------------------------------------------------------------- event signatures we subscribe to
 
     /// @dev Chainlink AggregatorInterface: AnswerUpdated(int256 indexed current, uint256 indexed roundId, uint256 updatedAt)

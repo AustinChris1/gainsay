@@ -16,8 +16,8 @@ import { IReactive } from "@reactive/src/interfaces/IReactive.sol";
 import { PriceFeed } from "../../src/origin/PriceFeed.sol";
 import { TestToken } from "../../src/origin/TestToken.sol";
 import { FeedPriceOracle } from "../../src/lending/FeedPriceOracle.sol";
-import { SecondOpinionGuardian, IComptrollerPauseGuardian } from "../../src/guard/SecondOpinionGuardian.sol";
-import { SecondOpinionReactive } from "../../src/reactive/SecondOpinionReactive.sol";
+import { GainsayGuardian, IComptrollerPauseGuardian } from "../../src/guard/GainsayGuardian.sol";
+import { GainsayReactive } from "../../src/reactive/GainsayReactive.sol";
 import { MockSystem } from "./MockSystem.sol";
 
 /// @notice Two real Compound v2 markets ("Base" and "Unichain"), one reactive contract, one guardian per market.
@@ -48,11 +48,11 @@ abstract contract Fixture is Test {
         PriceFeed fUSDC;
         PriceFeed fLRT;
         PriceFeed fYUSD;
-        SecondOpinionGuardian guardian;
+        GainsayGuardian guardian;
     }
 
     MockSystem internal sys;
-    SecondOpinionReactive internal rc;
+    GainsayReactive internal rc;
     TestToken internal usdc;
     TestToken internal lrt;
     TestToken internal yusd;
@@ -64,7 +64,7 @@ abstract contract Fixture is Test {
         vm.etch(SYSTEM_ADDR, address(new MockSystem()).code);
         sys = MockSystem(payable(SYSTEM_ADDR));
 
-        rc = new SecondOpinionReactive();
+        rc = new GainsayReactive();
 
         usdc = new TestToken("USD Coin (test)", "USDC", 6);
         lrt = new TestToken("Liquid Restaked ETH (test)", "LRT", 18);
@@ -112,7 +112,7 @@ abstract contract Fixture is Test {
         m.comptroller._setCloseFactor(0.5e18);
         m.comptroller._setLiquidationIncentive(1.08e18);
 
-        m.guardian = new SecondOpinionGuardian(
+        m.guardian = new GainsayGuardian(
             IPayable(payable(proxy_)), address(rc), IComptrollerPauseGuardian(address(m.comptroller))
         );
         m.comptroller._setPauseGuardian(address(m.guardian));

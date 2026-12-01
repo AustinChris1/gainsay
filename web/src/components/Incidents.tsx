@@ -50,7 +50,7 @@ export function Incidents() {
                     viewport={{ once: true, margin: "-20% 0px" }}
                     transition={{ duration: 0.55, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
                     style={{ transformOrigin: "50% 0%" }}
-                    className={`hidden w-2.5 rounded-full md:block ${fires ? "bg-veto-deep" : "border-l-2 border-dashed border-ink/30 bg-transparent"}`}
+                    className={`hidden rounded-full md:block ${fires ? "w-2.5 " : ""}${fires ? "bg-veto-deep" : "w-0.5 bg-ink/25"}`}
                   />
                   <motion.div
                     initial={{ scaleX: 0 }}
@@ -58,7 +58,7 @@ export function Incidents() {
                     viewport={{ once: true }}
                     transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                     style={{ transformOrigin: "0% 50%" }}
-                    className={`h-2 w-24 rounded-full md:hidden ${fires ? "bg-veto-deep" : "border-t-2 border-dashed border-ink/30"}`}
+                    className={`w-24 rounded-full md:hidden ${fires ? "h-2 " : ""}${fires ? "bg-veto-deep" : "h-0.5 bg-ink/25"}`}
                   />
                 </div>
 

@@ -1,17 +1,17 @@
 {
-  "lib\\compound-protocol": {
-    "tag": {
-      "name": "v2.8.1",
-      "rev": "23eac9425accafb82551777c93896ee7678a85a3"
+  "lib/compound-protocol": {
+    "branch": {
+      "name": "master",
+      "rev": "a3214f67b73310d547e00fc578e8355911c9d376"
     }
   },
-  "lib\\reactive-lib": {
+  "lib/reactive-lib-omni": {
     "tag": {
-      "name": "v0.2.0",
-      "rev": "d664678a7d86204c9391af4cedfd5ae0b0b904e4"
+      "name": "v0.1.0",
+      "rev": "3ade0dcf1d27e67e5783ef807e73a1b9e0c0cce8"
     }
   },
-  "lib\\v4-core": {
+  "lib/v4-core": {
     "tag": {
       "name": "v4.0.0",
       "rev": "e50237c43811bd9b526eff40f26772152a42daba"

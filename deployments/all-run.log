@@ -1,0 +1,136 @@
+◇ injected env (5) from ..\.env
+
+=== Replay: Moonwell wrsETH (4 Nov 2025) — oracle reads 1,649,934x the market
+calm: honest feeds, pools at market, markets unpaused (admin)
+  bad print $4,949,803,822 per LRT vs $3,000 on both pools
+  origin    https://sepolia.basescan.org/tx/0x0782867e3b0bf66543eb42bc5a501d0f8e251c56e26c287c5499124bbb81428f
+  reactive  https://lasna.reactscan.net/tx/0x1f2459d3a9479e96e8a072b060a6db9fb940d3745b30e3efdaa6545010f1ce9d  verdict=OVERVALUED rule=GROSS fired=true
+  callback  https://sepolia.basescan.org/tx/0x93e1651f3c6f7a6df92f00158025c113ae9a9947d8c229f1f05365e5f4f2668e  +1s on-chain, 2031ms wall
+  callback  https://sepolia.uniscan.xyz/tx/0x70e79dd96cbb8a4d1b8153d7e00ba336c816b39a39f8fc546c480588f7362cbc  +2s on-chain, 3408ms wall
+  Base Sepolia: post 0.00065 LRT as collateral: REVERTED ("mint is paused")
+    https://sepolia.basescan.org/tx/0x3d7ad22bff9a71118ac2bf412418be433caf3bd184ad9c0f413f298fe3ccc666
+  Base Sepolia: borrow 100,000 USDC against existing LRT: REVERTED ("borrow is paused")
+    https://sepolia.basescan.org/tx/0x11d92f4abf4cf8a825022c82fae907f73e7578f8032abace72b5e47a90dc52f8
+  Unichain Sepolia: post 0.00065 LRT as collateral: REVERTED ("mint is paused")
+    https://sepolia.uniscan.xyz/tx/0x8de75a99833c2c43f586d76a28e262c5f7d2ccebe63d6a9e0bc9f53a74e266cc
+  Unichain Sepolia: borrow 100,000 USDC against existing LRT: REVERTED ("borrow is paused")
+    https://sepolia.uniscan.xyz/tx/0xf10dd1f7667b94c00836a8fa7ee39afdb473277d54755e952376578b41e1b8cb
+  saved C:\Users\Admin\Desktop\projects\reactive\deployments\runs\wrseth-2026-12-01T07-06-03-441Z.json
+
+=== Replay: Resolv wstUSR (22 Mar 2026) — oracle $1.13, market $0.63
+calm: honest feeds, pools at market, markets unpaused (admin)
+  Base Sepolia pool dumps to $0.63
+  origin    https://sepolia.basescan.org/tx/0x58e86312b8fc339100d49c7a14fde55bf1fee22f5741edf8772650bc9059b4aa
+  reactive  https://lasna.reactscan.net/tx/0x9263475ea480ca78acb4c062207367735f2beb6b186aa2f1b2827c27aa9e7328  verdict=NONE rule=NONE fired=false
+  Unichain Sepolia pool dumps to $0.63
+  origin    https://sepolia.uniscan.xyz/tx/0x0c218a8a4ead8fa252d51abc1e0a6849c39cd6ea8284a5e2cdf2ccba0bd20707
+  reactive  https://lasna.reactscan.net/tx/0x91b242b2888bf976a9ff45cecde2b09a91b5f9ee740c9147b289f719a0023720  verdict=NONE rule=NONE fired=false
+  Base Sepolia: post 100,000 YUSD bought at $0.63: SUCCEEDED ("(no revert on simulation)")
+    https://sepolia.basescan.org/tx/0x46ca84312c6f1814ec986132c1f9c9f14deb588b4026a0dac83f845b23eb704a
+  Base Sepolia: borrow 50,000 USDC: SUCCEEDED ("(no revert on simulation)")
+    https://sepolia.basescan.org/tx/0x8b9f99eb1ab970ec1f07e790a6131d39820929b11ee9d6d2f73e67052e993262
+  Unichain Sepolia: post 100,000 YUSD bought at $0.63: SUCCEEDED ("(no revert on simulation)")
+    https://sepolia.uniscan.xyz/tx/0x24f4658e0c1ac86f19698a8ddbe419d6659074db34e7eb8d8268d21b8f4c52bd
+  Unichain Sepolia: borrow 50,000 USDC: SUCCEEDED ("(no revert on simulation)")
+    https://sepolia.uniscan.xyz/tx/0x41526e6fe5c89280e9dad00f76c142a1938950ea61472bcf486307bbbf4855e9
+  saved C:\Users\Admin\Desktop\projects\reactive\deployments\runs\resolv-2026-12-01T07-06-58-351Z.json
+
+=== Replay: single-venue wick (USDe on Binance, 10 Oct 2025 shape)
+calm: honest feeds, pools at market, markets unpaused (admin)
+  Base Sepolia pool wicks to $0.73, Unichain pool and oracle stay at $1.13
+  origin    https://sepolia.basescan.org/tx/0x0f5e76f22ab8be16e55c7d2232cee07ba5ab3a1752b64add7d48a431f00fae5c
+  reactive  https://lasna.reactscan.net/tx/0x674abd72cc52fbc1580ff879159dfda383c55f4c82be36ef8e36566cf2cc8058  verdict=NONE rule=NONE fired=false
+  Base Sepolia: an ordinary 10 USDC borrow: SUCCEEDED
+    https://sepolia.basescan.org/tx/0x70512b0ca84e93e7857e996bbde2b93243b6259b8ebfb47d6e1909977b62eca8
+  saved C:\Users\Admin\Desktop\projects\reactive\deployments\runs\wick-2026-12-01T07-07-16-797Z.json
+
+=== Replay: Moonwell cbETH (15 Feb 2026) — oracle reads ~$1.12 for an ETH asset
+calm: honest feeds, pools at market, markets unpaused (admin)
+  borrower 0xAd9f581d3FD014dEabb595BF7025c3131aC0A40f: 10 LRT in, 15,000 USDC out https://sepolia.basescan.org/tx/0x7b9d4f809032cc5586fe88ea184745c8ef7c06cf03495ecf31b98b000e710f29
+  bad print $1.12 per LRT vs $3,000 on both pools
+  origin    https://sepolia.basescan.org/tx/0x6f86e381fb6cd6c51520ef040218b086ddde20a5fce6bac55d107fc9bbf92aae
+  reactive  https://lasna.reactscan.net/tx/0x0cc9b587f1f12b9483278e797fcd9cb78d6606e4ec413ed15a2d39c7ed3b74bb  verdict=UNDERVALUED rule=GROSS fired=true
+  callback  https://sepolia.basescan.org/tx/0xb707a0df7c9e2ff084b6df1f5aaad12a0aafd965a0b77be647e05f8306a951c6  +2s on-chain, 2249ms wall
+  callback  https://sepolia.uniscan.xyz/tx/0xa163e27519d0edec4fe2fef26a583096612862a5bac06cd3775e782b03741105  +3s on-chain, 4064ms wall
+  Base Sepolia: liquidate 10 USDC of the loan to seize LRT at $1.12: REVERTED ("seize is paused")
+    https://sepolia.basescan.org/tx/0x94a8c73d052c8532433770deb663b974cd9088b60a5175d8d17b5e843a7e0e40
+  Base Sepolia: borrow 5 LRT priced at $1.12: REVERTED ("borrow is paused")
+    https://sepolia.basescan.org/tx/0x49d648bfb4aee4d399d3488348cf04dab63135248db197b592d164765e44a741
+  saved C:\Users\Admin\Desktop\projects\reactive\deployments\runs\cbeth-2026-12-01T07-07-49-162Z.json
+
+=== Latency: 20 full loops (Base Sepolia feed -> Lasna -> Base Sepolia + Unichain Sepolia)
+calm: honest feeds, pools at market, markets unpaused (admin)
+  loop 1/20  on-chain 1301:+3s 84532:+3s  wall 1301:4033ms 84532:2532ms
+calm: honest feeds, pools at market, markets unpaused (admin)
+  loop 2/20  on-chain 1301:+2s 84532:+1s  wall 1301:3485ms 84532:2402ms
+calm: honest feeds, pools at market, markets unpaused (admin)
+  loop 3/20  on-chain 1301:+2s 84532:+1s  wall 1301:3809ms 84532:2524ms
+calm: honest feeds, pools at market, markets unpaused (admin)
+  loop 4/20  on-chain 1301:+2s 84532:+1s  wall 1301:3462ms 84532:1724ms
+calm: honest feeds, pools at market, markets unpaused (admin)
+  loop 5/20  on-chain 1301:+2s 84532:+1s  wall 1301:3758ms 84532:2470ms
+calm: honest feeds, pools at market, markets unpaused (admin)
+  loop 6/20  on-chain 1301:+2s 84532:+1s  wall 1301:4062ms 84532:2325ms
+calm: honest feeds, pools at market, markets unpaused (admin)
+  loop 7/20  on-chain 1301:+2s 84532:+1s  wall 1301:3561ms 84532:2217ms
+calm: honest feeds, pools at market, markets unpaused (admin)
+  loop 8/20  on-chain 1301:+2s 84532:+1s  wall 1301:3843ms 84532:2768ms
+calm: honest feeds, pools at market, markets unpaused (admin)
+  loop 9/20  on-chain 1301:+2s 84532:+1s  wall 1301:2679ms 84532:1243ms
+calm: honest feeds, pools at market, markets unpaused (admin)
+  loop 10/20  on-chain 1301:+2s 84532:+1s  wall 1301:3024ms 84532:1856ms
+calm: honest feeds, pools at market, markets unpaused (admin)
+  loop 11/20  on-chain 1301:+2s 84532:+1s  wall 1301:3524ms 84532:1730ms
+calm: honest feeds, pools at market, markets unpaused (admin)
+  loop 12/20  on-chain 1301:+2s 84532:+1s  wall 1301:2744ms 84532:2104ms
+calm: honest feeds, pools at market, markets unpaused (admin)
+  loop 13/20  on-chain 1301:+2s 84532:+1s  wall 1301:2893ms 84532:1791ms
+calm: honest feeds, pools at market, markets unpaused (admin)
+  loop 14/20  on-chain 1301:+3s 84532:+2s  wall 1301:3621ms 84532:2525ms
+calm: honest feeds, pools at market, markets unpaused (admin)
+  loop 15/20  on-chain 1301:+2s 84532:+1s  wall 1301:3661ms 84532:2344ms
+calm: honest feeds, pools at market, markets unpaused (admin)
+  loop 16/20  on-chain 1301:+3s 84532:+2s  wall 1301:3134ms 84532:1826ms
+calm: honest feeds, pools at market, markets unpaused (admin)
+  loop 17/20  on-chain 1301:+2s 84532:+1s  wall 1301:3521ms 84532:2348ms
+calm: honest feeds, pools at market, markets unpaused (admin)
+  loop 18/20  on-chain 1301:+3s 84532:+2s  wall 1301:4008ms 84532:2255ms
+calm: honest feeds, pools at market, markets unpaused (admin)
+  loop 19/20  on-chain 1301:+2s 84532:+1s  wall 1301:4286ms 84532:1743ms
+calm: honest feeds, pools at market, markets unpaused (admin)
+  loop 20/20  on-chain 1301:+2s 84532:+1s  wall 1301:3539ms 84532:1807ms
+calm: honest feeds, pools at market, markets unpaused (admin)
+  saved C:\Users\Admin\Desktop\projects\reactive\deployments\runs\latency-2026-12-01T07-17-13-026Z.json
+calm: honest feeds, pools at market, markets unpaused (admin)
+# Measured loop latency
+
+Full loops measured: **23** (origin transaction → Lasna reactive transaction → guardian callback).
+
+| Destination | p50 on-chain | p95 on-chain | p50 wall | p95 wall | max wall |
+|---|---|---|---|---|---|
+| Base Sepolia (n=23) | 1s | 2s | 2217ms | 2532ms | 2768ms |
+| Unichain Sepolia (n=23) | 2s | 3s | 3539ms | 4064ms | 4286ms |
+
+On-chain = destination block timestamp minus origin block timestamp (whole seconds).
+Wall = time the callback was first seen minus time the origin receipt was seen, polled every 250 ms.
+
+## Mapped onto the Moonwell wrsETH exploit (Base, 4 Nov 2025)
+
+Bad print at 05:44:55 UTC. A borrow is counted as blocked if it landed more than the p95 on-chain loop (3s) after the print.
+
+| Time (UTC) | Seconds after print | Borrowed | With Gainsay |
+|---|---|---|---|
+| 05:44:57 | +2s | 1,206,000 cbXRP | lands before the pause |
+| 05:44:59 | +4s | 80,000 EURC | blocked (borrow paused) |
+| 05:45:01 | +6s | 73,300 EURC | blocked (borrow paused) |
+| 05:45:03 | +8s | 80,000 USDC | blocked (borrow paused) |
+| 05:45:05 | +10s | 101,000 AERO | blocked (borrow paused) |
+| 05:45:11 | +16s | 21 wstETH | blocked (borrow paused) |
+| 05:45:13 | +18s | 20.5 wstETH | blocked (borrow paused) |
+| 05:45:15 | +20s | 20.5 wstETH | blocked (borrow paused) |
+| 05:45:17 | +22s | 24 cbETH | blocked (borrow paused) |
+| 05:45:19 | +24s | 24 cbETH | blocked (borrow paused) |
+| 05:45:21 | +26s | 20 wstETH | blocked (borrow paused) |
+| 05:45:23 | +28s | 101,000 AERO | blocked (borrow paused) |
+
+**11 of 12** exploit transactions land after the pause at the measured p95.

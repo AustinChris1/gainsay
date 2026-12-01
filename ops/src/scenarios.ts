@@ -60,9 +60,10 @@ export async function prepare() {
 
 // ---------------------------------------------------------------- calm: honest prices, nothing paused
 
-async function setFeed(ctx: Ctx, feed: Address, wad: bigint) {
+/** `heartbeat` re-posts an unchanged answer, as a Chainlink heartbeat does, so the reactive contract has seen it. */
+async function setFeed(ctx: Ctx, feed: Address, wad: bigint, heartbeat = false) {
   const cur = (await ctx.pub.readContract({ address: feed, abi: priceFeedAbi, functionName: "latestAnswer" })) as bigint;
-  if (cur === feedAnswer(wad)) return;
+  if (cur === feedAnswer(wad) && !heartbeat) return;
   await send(ctx, { to: feed, abi: priceFeedAbi, functionName: "postAnswer", args: [feedAnswer(wad)] });
 }
 
@@ -95,8 +96,8 @@ async function unpauseAll(ctx: Ctx) {
 export async function calm(opts: { touch?: boolean } = {}) {
   console.log("calm: honest feeds, pools at market, markets unpaused (admin)");
   for (const ctx of chains()) {
-    await setFeed(ctx, ctx.dep.feedLRT, LRT_USD);
-    await setFeed(ctx, ctx.dep.feedYUSD, YUSD_USD);
+    await setFeed(ctx, ctx.dep.feedLRT, LRT_USD, opts.touch);
+    await setFeed(ctx, ctx.dep.feedYUSD, YUSD_USD, opts.touch);
     await settlePool(ctx, "lrtPool", LRT_USD, opts.touch ?? false);
     await settlePool(ctx, "yusdPool", YUSD_USD, opts.touch ?? false);
     await unpauseAll(ctx);

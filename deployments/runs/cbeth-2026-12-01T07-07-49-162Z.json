@@ -1,0 +1,109 @@
+{
+  "scenario": "cbETH",
+  "borrower": "0xAd9f581d3FD014dEabb595BF7025c3131aC0A40f",
+  "trace": {
+    "origin": {
+      "chainId": 84532,
+      "hash": "0x6f86e381fb6cd6c51520ef040218b086ddde20a5fce6bac55d107fc9bbf92aae",
+      "receipt": {
+        "type": "eip1559",
+        "status": "success",
+        "cumulativeGasUsed": "117072",
+        "logs": [
+          {
+            "address": "0x7423b08db54be24d0f8e811181a161f951d27119",
+            "topics": [
+              "0x0559884fd3a460db3073b7fc896cc77986f16e378210ded43186175bf646fc5f",
+              "0x0000000000000000000000000000000000000000000000000000000006acfc00",
+              "0x0000000000000000000000000000000000000000000000000000000000000006"
+            ],
+            "data": "0x000000000000000000000000000000000000000000000000000000006b0e723c",
+            "blockHash": "0xfee88dcbc2ff9238e898bb1110ebe861703ff1b00873c0873488a73a6a11e602",
+            "blockNumber": "65934959",
+            "blockTimestamp": "1796108860",
+            "transactionHash": "0x6f86e381fb6cd6c51520ef040218b086ddde20a5fce6bac55d107fc9bbf92aae",
+            "transactionIndex": 2,
+            "logIndex": 0,
+            "removed": false,
+            "blockTimestampMs": "0x1a2306e3cb8"
+          }
+        ],
+        "logsBloom": "0x00000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000600400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000800000000000000000400000000000008000000000000000480000000400000000000000000000000000000000000000000000000000000000000000000000000080000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "transactionHash": "0x6f86e381fb6cd6c51520ef040218b086ddde20a5fce6bac55d107fc9bbf92aae",
+        "transactionIndex": 2,
+        "blockHash": "0xfee88dcbc2ff9238e898bb1110ebe861703ff1b00873c0873488a73a6a11e602",
+        "blockNumber": "65934959",
+        "gasUsed": "39149",
+        "effectiveGasPrice": "6000000",
+        "blobGasUsed": "44600",
+        "from": "0x30ca73e4308af04aa07b4b48fa2af3697364407c",
+        "to": "0x7423b08db54be24d0f8e811181a161f951d27119",
+        "contractAddress": null,
+        "l1GasPrice": "8",
+        "l1GasUsed": "1600",
+        "l1Fee": "740795728126",
+        "l1BaseFeeScalar": "0x44d",
+        "l1BlobBaseFee": "0x29d2a0896",
+        "l1BlobBaseFeeScalar": "0xa118b",
+        "daFootprintGasScalar": "0x1be",
+        "l1FeeScalar": null
+      },
+      "sentAt": 1796108861122,
+      "minedAt": 1796108862275,
+      "blockTimestamp": 1796108860,
+      "reverted": false
+    },
+    "vetoes": [
+      {
+        "chainId": 84532,
+        "hash": "0xb707a0df7c9e2ff084b6df1f5aaad12a0aafd965a0b77be647e05f8306a951c6",
+        "blockTimestamp": 1796108862,
+        "seenAt": 1796108864524,
+        "guardian": "0xc260D9a640a59aC8Ab2E12148F5eEaD653Be0F9F"
+      },
+      {
+        "chainId": 1301,
+        "hash": "0xa163e27519d0edec4fe2fef26a583096612862a5bac06cd3775e782b03741105",
+        "blockTimestamp": 1796108863,
+        "seenAt": 1796108866339,
+        "guardian": "0x9B6ac9fF5a5cB5df550608De3D72aE67492Be368"
+      }
+    ],
+    "checked": {
+      "chainId": 5318007,
+      "hash": "0x0cc9b587f1f12b9483278e797fcd9cb78d6606e4ec413ed15a2d39c7ed3b74bb",
+      "blockTimestamp": 1796108860,
+      "seenAt": 1796108863936,
+      "verdict": 2,
+      "rule": 1,
+      "fired": true,
+      "oracleWad": "1120000000000000000",
+      "minMarketWad": "2996999999999999999999",
+      "maxMarketWad": "2996999999999999999999"
+    },
+    "onChainSeconds": {
+      "1301": 3,
+      "84532": 2
+    },
+    "wallMs": {
+      "1301": 4064,
+      "84532": 2249
+    }
+  },
+  "attempts": [
+    {
+      "label": "Base Sepolia: liquidate 10 USDC of the loan to seize LRT at $1.12",
+      "hash": "0x94a8c73d052c8532433770deb663b974cd9088b60a5175d8d17b5e843a7e0e40",
+      "chainId": 84532,
+      "reverted": true,
+      "reason": "seize is paused"
+    },
+    {
+      "label": "Base Sepolia: borrow 5 LRT priced at $1.12",
+      "hash": "0x49d648bfb4aee4d399d3488348cf04dab63135248db197b592d164765e44a741",
+      "chainId": 84532,
+      "reverted": true,
+      "reason": "borrow is paused"
+    }
+  ]
+}

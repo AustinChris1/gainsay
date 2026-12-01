@@ -55,7 +55,7 @@ export function MarketsTable({ state }: { state: LiveState | null }) {
       <div className="flex items-center justify-between border-b border-line px-5 py-4">
         <div>
           <h2 className="font-display text-lg font-semibold tracking-[-0.015em]">Markets</h2>
-          <p className="text-xs text-muted">Compound v2 markets on two chains, read every 2.5 s. Prices from the feed and the Uniswap v4 pool.</p>
+          
         </div>
       </div>
       <div className="overflow-x-auto">
@@ -107,7 +107,7 @@ export function MarketsTable({ state }: { state: LiveState | null }) {
           </tbody>
         </table>
       </div>
-      <p className="border-t border-line px-5 py-3 text-xs text-dim">Liquidations is one protocol-wide switch in Compound v2, so it reads the same on both rows of a chain.</p>
+      
     </div>
   );
 }

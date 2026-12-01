@@ -24,13 +24,13 @@ const p95 = report["Base Sepolia"].p90s; // the bar sits at p90; the stall is st
 const blocked = MOONWELL.filter((m) => m.offset > p95).length;
 
 const STEPS = [
-  { t: "05:44:55 UTC", h: "Moonwell's wrsETH feed prints 1,649,934.6 ETH.", b: "One token, priced at about $5.8 billion, on Base." },
-  { t: "same second", h: "Every pool still trades it at about 1 ETH.", b: "Two witnesses, two prices. Nothing on-chain compares them." },
-  { t: "+2s to +28s", h: "Twelve borrows. $3.7M of bad debt.", b: "The first lands two seconds after the print. A human pauses the markets afterwards." },
+  { t: "05:44:55 UTC", h: "Moonwell's feed prints 1,649,934.6 ETH.", b: "For one wrsETH, on Base." },
+  { t: "same second", h: "The pools still say about 1 ETH.", b: "Nothing on-chain compares the two." },
+  { t: "+2s to +28s", h: "Twelve borrows. $3.7M of bad debt.", b: "The first lands two seconds later." },
   {
     t: `+${p50}s p50, +${p95}s p90`,
     h: `With Gainsay the bar comes down. ${blocked} of 12 borrows bounce.`,
-    b: `In ${moonwell.elevenPlus} of ${moonwell.loops} live loops on Base Sepolia, 11 or 12 would have reverted. One loop stalled on Lasna for about 29 s and stopped none.`,
+    b: `Measured over ${moonwell.loops} live loops.`,
   },
 ];
 
@@ -117,13 +117,7 @@ export function DivergeScene() {
             <p className="mt-3 font-display text-[clamp(1.75rem,3.2vw,2.75rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-balance">{s.h}</p>
             <p className="mt-4 max-w-[46ch] text-muted">{s.b}</p>
           </div>
-          <p className="mt-6 text-xs text-dim">
-            Exploit times from{" "}
-            <a className="underline hover:text-paper" href="https://forum.moonwell.fi/t/wrseth-oracle-malfunction-11-4-25/2017" target="_blank" rel="noreferrer">
-              Moonwell&apos;s post-mortem
-            </a>
-            . Gainsay&apos;s bar is the measured p90 on Base Sepolia, not an estimate.
-          </p>
+          <p className="mt-6 text-xs text-dim"><a className="underline hover:text-paper" href="https://forum.moonwell.fi/t/wrseth-oracle-malfunction-11-4-25/2017" target="_blank" rel="noreferrer">Source: Moonwell post-mortem</a></p>
         </div>
 
         <figure className="relative">

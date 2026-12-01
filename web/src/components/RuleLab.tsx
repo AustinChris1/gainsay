@@ -74,11 +74,7 @@ export function RuleLab() {
         <h2 id="rules-h" className="font-display text-[clamp(2.25rem,5vw,4.25rem)] font-bold leading-[0.98] tracking-[-0.035em] text-balance">
           Two rules decide. Try to fool them.
         </h2>
-        <p className="max-w-[58ch] leading-relaxed text-muted">
-          <span className="text-paper">Gross:</span> any one deep, fresh pool {PARAMS.grossRatio}x away from the oracle is a malfunction.{" "}
-          <span className="text-paper">Peg:</span> every fresh pool, at least {PARAMS.minPegVenues}, {PARAMS.pegBps / 100}% or more away is a depeg. This panel runs the
-          same decision as <code className="font-mono text-[0.9em] text-paper">GainsayReactive.judge()</code>, in your browser. The live console runs it on-chain.
-        </p>
+        <p className="max-w-[46ch] text-lg leading-relaxed text-muted"><span className="text-paper">Gross:</span> one pool 10x off. <span className="text-paper">Peg:</span> two pools 3% off. Drag the prices.</p>
       </div>
 
       <div className="mt-12 flex flex-wrap gap-2" role="group" aria-label="Load a scenario">
@@ -129,10 +125,10 @@ export function RuleLab() {
           </p>
           <p className="mt-2 text-muted">
             {veto
-              ? `${j.rule === 1 ? "Gross" : "Peg"} rule. One react() asks the guardians on Base and Unichain to pause.`
+              ? `${j.rule === 1 ? "Gross" : "Peg"} rule. Both chains pause.`
               : j.ratios.some((r) => Math.abs(r - 1) >= PARAMS.pegBps / 10_000)
-                ? "One venue disagrees, the other agrees: a wick. Gainsay records a Checked event and pauses nothing."
-                : "The witnesses agree within the band. Gainsay records a Checked event and does nothing."}
+                ? "Only one pool disagrees: a wick. Nothing pauses."
+                : "They agree. Nothing pauses."}
           </p>
           <p className="tnum mt-4 font-mono text-sm text-dim">
             oracle / Base {fmtPct(j.ratios[0] ?? 1)} · oracle / Unichain {fmtPct(j.ratios[1] ?? 1)}
@@ -149,9 +145,9 @@ export function RuleLab() {
               </li>
             ))
           ) : (
-            <li className="text-muted">Every action stays open. Repaying and withdrawing always stay open.</li>
+            <li className="text-muted">Everything stays open.</li>
           )}
-          {veto && <li className="text-sm text-dim">Repaying and withdrawing stay open. Only the comptroller admin can unpause, and an unpause while the price is still wrong re-vetoes.</li>}
+          
         </ul>
       </motion.div>
     </section>

@@ -19,13 +19,7 @@ export function Limits() {
               <p className="mt-2 max-w-[62ch] leading-relaxed text-ink/70">{l.body}</p>
             </li>
           ))}
-          <li className="py-6">
-            <p className="font-display text-xl font-semibold tracking-[-0.015em]">It pauses with the levers Compound v2 has.</p>
-            <p className="mt-2 max-w-[62ch] leading-relaxed text-ink/70">
-              A guardian can pause mint and borrow per market and seize for the whole protocol. So an overpriced asset pauses borrowing on every market that lends against it, and an
-              underpriced one pauses every liquidation until an admin lifts it. Protocols with per-collateral controls could narrow this.
-            </p>
-          </li>
+          
         </ul>
       </div>
     </section>

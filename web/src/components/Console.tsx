@@ -97,7 +97,7 @@ function ActivityFeed() {
     <div id="activity" className="scroll-mt-20 rounded-2xl border border-line bg-ink-2">
       <div className="border-b border-line px-5 py-4">
         <h2 className="font-display text-lg font-semibold tracking-[-0.015em]">What Lasna decided</h2>
-        <p className="text-xs text-muted">Every evaluation emits Checked, including the ones that do nothing. Latest first, from the chain.</p>
+        
       </div>
       <ol className="divide-y divide-line">
         {items === null && <li className="px-5 py-4 text-sm text-dim">Reading Lasna...</li>}
@@ -269,7 +269,7 @@ function ConsoleInner() {
             <Spine veto={veto} className="h-10" />
             <div>
               <p className="font-display text-lg font-semibold tracking-[-0.015em]">{veto ? "Veto in force" : "Markets at rest"}</p>
-              <p className="text-xs text-muted">{veto ? "A market on Base or Unichain is paused right now." : "The oracle and the pools agree on both chains."}</p>
+              
             </div>
           </div>
           <dl className="tnum flex flex-wrap gap-x-8 gap-y-2 font-mono text-xs">
@@ -343,7 +343,7 @@ function ConsoleInner() {
           <aside className="space-y-6">
             <div id="replay" className="scroll-mt-20 rounded-2xl border border-line bg-ink-2 p-5">
               <h2 className="font-display text-lg font-semibold tracking-[-0.015em]">Replay an incident</h2>
-              <p className="mt-1 text-xs text-muted">Real transactions on Base Sepolia, Unichain Sepolia and Reactive Lasna from a testnet key held by this server. Nothing is simulated.</p>
+              <p className="mt-1 text-xs text-muted">Real testnet transactions. Nothing simulated.</p>
               <div className="mt-4 space-y-2" role="radiogroup" aria-label="Incident">
                 {SCENARIOS.map((s) => (
                   <button
@@ -383,7 +383,7 @@ function ConsoleInner() {
                 <RotateCcw size={15} aria-hidden /> Reset markets
               </button>
               {state?.operator === false && <p className="mt-3 text-xs text-veto">Replays are switched off on this deployment: the server has no operator key.</p>}
-              {state && !state.calm && !busy && <p className="mt-3 text-xs text-muted">Not at rest: {state.calmReasons.join("; ")}.</p>}
+              {state && !state.calm && !busy && <p className="mt-3 text-xs text-muted">Markets are mid-replay. Running resets them first.</p>}
             </div>
             <div id="wallet" className="scroll-mt-20">
               <TryIt />

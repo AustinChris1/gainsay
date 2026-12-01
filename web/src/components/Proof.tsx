@@ -95,9 +95,7 @@ function LatencyStrip() {
             </div>
           );
         })()}
-      <figcaption id="lat-cap" className="mt-2 text-xs text-dim">
-        Each dot is one full loop, v1 and v2 together: time from the origin transaction&apos;s receipt to the guardian&apos;s callback being seen, polled every 250 ms. Solid line p50, dashed p95.
-      </figcaption>
+      <figcaption id="lat-cap" className="mt-2 text-xs text-dim">Each dot is one loop. Click it for the transaction.</figcaption>
     </figure>
   );
 }
@@ -195,10 +193,7 @@ export function Proof() {
           <h2 id="proof-h" className="font-display text-[clamp(2.25rem,5vw,4.25rem)] font-bold leading-[0.98] tracking-[-0.035em] text-balance">
             Every claim on this page is a transaction.
           </h2>
-          <p className="max-w-[58ch] leading-relaxed text-muted">
-            Replayed against each of the {m.loops} measured loops on Base Sepolia, Moonwell&apos;s exploit loses 11 or 12 of its {m.total} borrows in {m.elevenPlus}. In the one loop where
-            Lasna stalled for about 29 seconds, it loses none. Every number links to its transaction.
-          </p>
+          <p className="max-w-[44ch] text-lg leading-relaxed text-muted">In {m.elevenPlus} of {m.loops} loops, 11 or 12 of Moonwell&apos;s 12 borrows would have reverted.</p>
         </div>
 
         <div className="mt-14">
@@ -206,7 +201,7 @@ export function Proof() {
         </div>
 
         <h3 className="mt-20 font-display text-2xl font-semibold tracking-[-0.02em]">Recorded replays</h3>
-        <p className="mt-2 max-w-[70ch] text-sm text-muted">Origin, Lasna decision, both guardian callbacks, then the attacker&apos;s transactions sent after the veto. Every link opens the explorer.</p>
+        
         <div className="mt-6">
           <Ledger />
         </div>

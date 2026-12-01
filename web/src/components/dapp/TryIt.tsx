@@ -77,17 +77,14 @@ export function TryIt() {
   };
 
   return (
-    <div className="rounded-2xl border border-line bg-ink-2 p-5">
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <h2 className="font-display text-lg font-semibold tracking-[-0.015em]">Try it from your wallet</h2>
-          <p className="mt-1 text-xs leading-relaxed text-muted">
-            Ask the market yourself. A check is a free read from your address; sending needs a little testnet ETH for gas. When Gainsay has paused a market, the comptroller refuses before
-            anything else.
-          </p>
-        </div>
-        <ShieldQuestion size={20} className="shrink-0 text-dim" aria-hidden />
-      </div>
+    <details className="group rounded-2xl border border-line bg-ink-2 p-5 [&_summary::-webkit-details-marker]:hidden">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3">
+        <span>
+          <span className="block font-display text-lg font-semibold tracking-[-0.015em]">Try it from your wallet</span>
+          <span className="block text-xs text-muted">Optional. Ask a paused market yourself.</span>
+        </span>
+        <ShieldQuestion size={20} className="shrink-0 text-dim transition-transform group-open:rotate-12" aria-hidden />
+      </summary>
 
       <div className="mt-4 inline-flex rounded-full border border-line p-1" role="radiogroup" aria-label="Chain">
         {([BASE, UNI] as const).map((id) => (
@@ -141,6 +138,6 @@ export function TryIt() {
         })}
       </ul>
       {!w.available && <p className="mt-3 text-xs text-dim">No browser wallet found. Install one to try this.</p>}
-    </div>
+    </details>
   );
 }

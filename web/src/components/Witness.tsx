@@ -9,8 +9,8 @@ import { LiveNumber } from "./LiveNumber";
 
 type Row = { key: "lrt" | "yusd"; name: string; detail: string };
 const ROWS: Row[] = [
-  { key: "lrt", name: "LRT", detail: "liquid restaked ETH, wrsETH and cbETH shape" },
-  { key: "yusd", name: "YUSD", detail: "yield-bearing dollar, wstUSR and xUSD shape" },
+  { key: "lrt", name: "LRT", detail: "" },
+  { key: "yusd", name: "YUSD", detail: "" },
 ];
 
 function vetoActive(s: LiveState | null) {
@@ -49,12 +49,12 @@ export function Witness({ state, error }: { state: LiveState | null; error: stri
       <div className="grid grid-cols-1 gap-y-6 md:grid-cols-[minmax(0,5fr)_minmax(64px,1fr)_minmax(0,5fr)] md:gap-y-0">
         <div className="hidden items-baseline justify-between border-b border-line pb-3 md:flex md:pr-6">
           <h2 className="font-display text-lg font-semibold tracking-[-0.02em]">The oracle says</h2>
-          <span className="text-xs text-muted">Chainlink-format feed, Base Sepolia</span>
+          <span className="text-xs text-muted">price feed</span>
         </div>
         <div className="hidden md:block" />
         <div className="hidden items-baseline justify-between border-b border-line pb-3 md:flex md:pl-6">
           <h2 className="font-display text-lg font-semibold tracking-[-0.02em]">The market says</h2>
-          <span className="text-xs text-muted">Uniswap v4 pools, live</span>
+          <span className="text-xs text-muted">Uniswap v4 pools</span>
         </div>
 
         {ROWS.map((row) => {

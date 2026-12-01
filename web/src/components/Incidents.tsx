@@ -12,9 +12,7 @@ export function Incidents() {
           <h2 id="incidents-h" className="font-display text-[clamp(2.25rem,5vw,4.25rem)] font-bold leading-[0.98] tracking-[-0.035em] text-balance">
             Five times the oracle and the market disagreed.
           </h2>
-          <p className="max-w-[58ch] text-[1.05rem] leading-relaxed text-ink/70">
-            Hardcoding an oracle protects borrowers from a wick and hands lenders&apos; money to anyone who notices a real depeg. Protocols had to pick one failure. Each row is the price each witness gave, what it cost, and what Gainsay would have paused.
-          </p>
+          <p className="max-w-[40ch] text-lg text-ink/70">What each witness said, and what it cost.</p>
         </div>
 
         <div className="mt-16 hidden grid-cols-[minmax(0,5fr)_minmax(64px,1fr)_minmax(0,5fr)] border-b border-ink/15 pb-3 text-sm font-medium text-ink/60 md:grid">

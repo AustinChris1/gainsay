@@ -50,16 +50,13 @@ export function LoopDiagram() {
           <h2 id="loop-h" className="font-display text-[clamp(2.25rem,5vw,4.25rem)] font-bold leading-[0.98] tracking-[-0.035em] text-balance">
             One reaction. Every chain.
           </h2>
-          <p className="max-w-[58ch] leading-relaxed text-muted">
-            A keeper on Base would be faster on Base. It cannot see Unichain. The reactive contract on Lasna is the only place that hears both chains&apos; feeds and pools, decides, and
-            pauses both lending markets from a single transaction. No bot, no off-chain key.
-          </p>
+          <p className="max-w-[40ch] text-lg leading-relaxed text-muted">Only Lasna hears both chains. One transaction pauses both.</p>
         </div>
 
         <div className="mt-16 grid grid-cols-1 items-center gap-4 md:grid-cols-[minmax(0,3fr)_minmax(40px,1fr)_minmax(0,3fr)_minmax(40px,1fr)_minmax(0,3fr)] md:gap-0">
           <div className="space-y-4">
-            <Node logo="/logos/base.svg" title="Base Sepolia" lines={["AnswerUpdated (feed)", "Swap on v4 PoolManager"]} />
-            <Node logo="/logos/unichain.svg" title="Unichain Sepolia" lines={["AnswerUpdated (feed)", "Swap on v4 PoolManager"]} />
+            <Node logo="/logos/base.svg" title="Base Sepolia" lines={["feed + Uniswap v4 pool"]} />
+            <Node logo="/logos/unichain.svg" title="Unichain Sepolia" lines={["feed + Uniswap v4 pool"]} />
           </div>
           <div className="flex flex-col justify-center gap-24 md:gap-28">
             <Wire delay={0} />
@@ -68,7 +65,7 @@ export function LoopDiagram() {
           <Node
             logo="/logos/reactive-mark.svg"
             title="Reactive Lasna"
-            lines={["GainsayReactive.react()", "judge(): gross | peg | none", "emit Checked, always", "requestCallback x2 when it fires"]}
+            lines={["react(): judge the prices", "veto both chains"]}
             accent
           />
           <div className="flex flex-col justify-center gap-24 md:gap-28">
@@ -76,8 +73,8 @@ export function LoopDiagram() {
             <Wire label={`p50 ${(u.p50ms / 1000).toFixed(1)}s`} delay={2.0} veto />
           </div>
           <div className="space-y-4">
-            <Node logo="/logos/compound.svg" logoW={17} title="Guardian, Base" lines={["pauseGuardian of a", "Compound v2 comptroller", "_setBorrowPaused / _setMintPaused"]} />
-            <Node logo="/logos/compound.svg" logoW={17} title="Guardian, Unichain" lines={["pauseGuardian of a", "Compound v2 comptroller", "_setSeizePaused when underpriced"]} />
+            <Node logo="/logos/compound.svg" logoW={17} title="Guardian, Base" lines={["pauses the lending market"]} />
+            <Node logo="/logos/compound.svg" logoW={17} title="Guardian, Unichain" lines={["pauses the lending market"]} />
           </div>
         </div>
 
@@ -94,10 +91,7 @@ export function LoopDiagram() {
             </div>
           ))}
         </dl>
-        <p className="mt-4 text-xs text-dim">
-          {report.loops} full loops, origin transaction to guardian callback, measured on live testnets. {report["Base Sepolia"].stalls} stalled on Lasna (max +{report["Base Sepolia"].maxs}s) and is included. Lasna&apos;s block clock can read about a second behind Base, so latency is
-          always destination minus origin.
-        </p>
+        <p className="mt-4 text-xs text-dim">{report.loops} loops measured on live testnets, including 1 Lasna stall.</p>
       </div>
     </section>
   );

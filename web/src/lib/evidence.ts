@@ -77,8 +77,8 @@ export const INCIDENTS: Incident[] = [
     claimNote: "per wrsETH, at 05:44:55 UTC",
     reality: "about 1 ETH",
     realityNote: "on every pool",
-    cost: "$3.7M bad debt. The first borrow landed 2 seconds after the print; 11 more followed.",
-    gainsay: "Oracle above market by 10x or more on one pool: new collateral and borrowing pause on every chain.",
+    cost: "$3.7M bad debt. First borrow 2 s after the print.",
+    gainsay: "Gross rule: borrowing pauses on both chains.",
     rule: "Gross",
     direction: "above",
     sources: [{ label: "Moonwell forum post-mortem", href: "https://forum.moonwell.fi/t/wrseth-oracle-malfunction-11-4-25/2017" }],
@@ -92,8 +92,8 @@ export const INCIDENTS: Incident[] = [
     claimNote: "per cbETH, after MIP-X43",
     reality: "about $2,200",
     realityNote: "market price",
-    cost: "1,096.317 cbETH seized by liquidators, $1,779,044 bad debt. The fix waited on a governance vote and a timelock.",
-    gainsay: "Oracle below market: liquidations pause, and so does borrowing of the underpriced asset.",
+    cost: "$1,779,044 bad debt. 1,096 cbETH seized by liquidators.",
+    gainsay: "Gross rule: liquidations pause.",
     rule: "Gross",
     direction: "below",
     sources: [
@@ -110,8 +110,8 @@ export const INCIDENTS: Incident[] = [
     claimNote: "oracle mark",
     reality: "about $0.63",
     realityNote: "secondary market",
-    cost: "Traders bought cheap and borrowed at the oracle price. Fluid absorbed over $10M of bad debt in a day; 15 Morpho vaults were exposed.",
-    gainsay: "Every fresh pool, at least two (one per chain here), 3% or more under the oracle: the peg rule fires.",
+    cost: "Fluid reported over $10M of bad debt in a day.",
+    gainsay: "Peg rule: two pools agree, borrowing pauses.",
     rule: "Peg",
     direction: "above",
     sources: [
@@ -128,8 +128,8 @@ export const INCIDENTS: Incident[] = [
     claimNote: "hardcoded",
     reality: "$0.26",
     realityNote: "24-hour low",
-    cost: "Liquidations never fired, so borrowers drained the USDC lenders had supplied. Pharos maps about $285M of linked debt.",
-    gainsay: "Same peg rule: the pools disagree with the hardcoded dollar, so posting xUSD and borrowing against it stop.",
+    cost: "Borrowers drained lenders. Pharos maps about $285M of linked debt.",
+    gainsay: "Peg rule: borrowing pauses.",
     rule: "Peg",
     direction: "above",
     sources: [{ label: "Pharos case study", href: "https://pharos.watch/learn/case-studies/stream-elixir-contagion-2025/" }],
@@ -143,8 +143,8 @@ export const INCIDENTS: Incident[] = [
     claimNote: "Aave's hardcoded USDe",
     reality: "$0.65",
     realityNote: "on Binance only",
-    cost: "Here the hardcoding helped: Ethena counts about $19K of USDe liquidated on Aave in that hour.",
-    gainsay: "One venue alone is a wick. Gainsay records the check and pauses nothing.",
+    cost: "Here the hardcode helped: about $19K liquidated on Aave.",
+    gainsay: "One venue is a wick: nothing pauses.",
     rule: "None",
     direction: "wick",
     sources: [{ label: "Ethena governance analysis", href: "https://gov.ethenafoundation.com/t/usde-analysis-during-the-oct-10th-11th-volatility-event/706" }],
@@ -152,24 +152,10 @@ export const INCIDENTS: Incident[] = [
 ];
 
 export const LIMITS = [
-  {
-    title: "It cannot stop a transaction that lands before its own loop completes.",
-    body: "Moonwell's first borrow landed 2 seconds after the print. In a loop that takes +2 s that one still gets through; the next 11 do not.",
-  },
-  {
-    title: "Lasna sometimes stalls.",
-    body: "In 1 of 41 measured loops Lasna took about 29 seconds to react, and in that loop every Moonwell borrow would have landed first. The stall is in the published numbers, not filtered out.",
-  },
-  {
-    title: "It does not catch the oracle and the pools moving together.",
-    body: "If an attacker pushes a thin pool and the oracle reads that same pool, they agree. Watching pools on two chains raises the cost; it does not remove it.",
-  },
-  {
-    title: "A pushed pool can cause a pause.",
-    body: "A pool only votes if its in-range liquidity clears a floor, but that floor is Uniswap's raw L, not dollars, and a concentrated position can clear it cheaply. A pause never moves funds, and only an admin lifts it.",
-  },
-  {
-    title: "The price feed here is a stand-in.",
-    body: "Nobody runs a Chainlink feed for test tokens, so the operator posts it. It emits Chainlink's exact AnswerUpdated event; everything downstream is real.",
-  },
+  { title: "Not a borrow in the same second.", body: "At +2 s, Moonwell's first borrow lands before the pause." },
+  { title: "Lasna sometimes stalls.", body: "1 of 41 loops took about 29 s. It's in the numbers." },
+  { title: "Not an oracle and pools moving together.", body: "Watching two chains raises the cost; it doesn't remove it." },
+  { title: "A pushed pool can cause a pause.", body: "The liquidity floor is Uniswap's raw L, not dollars. A pause never moves funds." },
+  { title: "Broad pauses.", body: "Compound v2 has per-market borrow pauses and one global liquidation switch." },
+  { title: "A stand-in price feed.", body: "Posted by our server with Chainlink's exact event. Testnet only, unaudited." },
 ];

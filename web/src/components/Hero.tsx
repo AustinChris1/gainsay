@@ -26,10 +26,7 @@ export function Hero() {
           When the market gainsays the oracle, <span className="text-veto">borrowing stops.</span>
         </motion.h1>
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.35 }}>
-          <p className="max-w-[46ch] leading-relaxed text-muted">
-            A Reactive Network contract compares a lending market&apos;s price feed with live Uniswap v4 pools on Base and Unichain. When they disagree, one reaction pauses the
-            actions that profit from it, on both chains, in about a second.
-          </p>
+          <p className="max-w-[40ch] text-lg leading-relaxed text-muted">If the price feed and the live pools disagree, both chains pause in about a second.</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
               href="/live"

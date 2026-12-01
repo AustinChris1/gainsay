@@ -59,12 +59,12 @@ export function MarketsTable({ state }: { state: LiveState | null }) {
         </div>
       </div>
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[760px] text-sm">
+        <table className="w-full min-w-[720px] text-sm">
           <caption className="sr-only">Oracle price, pool price, disagreement and pause state for each market</caption>
           <thead>
             <tr className="text-left text-xs text-muted">
               {["Asset", "Oracle", "Pool", "Gap", "Post collateral", "Borrow", "Borrow USDC", "Liquidations"].map((h) => (
-                <th key={h} scope="col" className="px-5 py-3 font-normal">
+                <th key={h} scope="col" className="px-3 py-3 font-normal first:pl-5">
                   {h}
                 </th>
               ))}
@@ -76,7 +76,7 @@ export function MarketsTable({ state }: { state: LiveState | null }) {
               const m = chainMeta[r.id];
               return (
                 <tr key={`${r.id}-${r.k}`} className="border-t border-line transition-colors hover:bg-ink-3/50">
-                  <th scope="row" className="px-5 py-3.5 text-left font-normal">
+                  <th scope="row" className="px-3 py-3.5 text-left first:pl-5 font-normal">
                     <span className="flex items-center gap-3">
                       <span className="relative">
                         <AssetIcon symbol={r.symbol} />
@@ -84,21 +84,21 @@ export function MarketsTable({ state }: { state: LiveState | null }) {
                       </span>
                       <span>
                         <span className="block font-medium text-paper">{r.symbol}</span>
-                        <span className="block text-xs text-dim">{m.name}</span>
+                        <span className="block text-xs text-dim">{m.short}</span>
                       </span>
                     </span>
                   </th>
-                  <td className="tnum px-5 py-3.5 font-mono">{r.oracle === undefined ? "..." : fmtUsd(r.oracle)}</td>
-                  <td className="tnum px-5 py-3.5 font-mono text-muted">{r.pool === undefined ? "..." : fmtUsd(r.pool)}</td>
-                  <td className={`tnum px-5 py-3.5 font-mono ${r.off ? "text-veto" : "text-muted"}`}>{r.gap === undefined ? "..." : fmtPct(r.gap)}</td>
-                  <td className="px-5 py-3.5">
+                  <td className="tnum px-3 py-3.5 font-mono">{r.oracle === undefined ? "..." : fmtUsd(r.oracle)}</td>
+                  <td className="tnum px-3 py-3.5 font-mono text-muted">{r.pool === undefined ? "..." : fmtUsd(r.pool)}</td>
+                  <td className={`tnum px-3 py-3.5 font-mono ${r.off ? "text-veto" : "text-muted"}`}>{r.gap === undefined ? "..." : fmtPct(r.gap)}</td>
+                  <td className="px-3 py-3.5">
                     <Status paused={r.post} />
                   </td>
-                  <td className="px-5 py-3.5">{r.borrow === undefined ? <span className="text-xs text-dim">not lent</span> : <Status paused={r.borrow} />}</td>
-                  <td className="px-5 py-3.5">
+                  <td className="px-3 py-3.5">{r.borrow === undefined ? <span className="text-xs text-dim">not lent</span> : <Status paused={r.borrow} />}</td>
+                  <td className="px-3 py-3.5">
                     <Status paused={c?.flags.borrowUSDC} />
                   </td>
-                  <td className="px-5 py-3.5">
+                  <td className="px-3 py-3.5">
                     <Status paused={c?.flags.seize} />
                   </td>
                 </tr>

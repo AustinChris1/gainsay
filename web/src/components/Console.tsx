@@ -186,7 +186,7 @@ function ConsoleInner() {
           hash: c.hash,
           ms: Date.now() - t0.current,
         });
-        toast({ title: c.fired ? "Lasna: veto" : "Lasna: no veto", body: `${VERDICT[c.verdict]}${c.rule ? `, ${RULE[c.rule].toLowerCase()} rule` : ""}`, chainId: LASNA, hash: c.hash, tone: c.fired ? "veto" : "info" });
+        toast({ title: c.fired ? "Lasna: veto" : "Lasna: no veto", body: c.fired ? `${VERDICT[c.verdict]}, ${RULE[c.rule].toLowerCase()} rule` : `${c.freshVenues} fresh pools; the witnesses do not disagree enough to veto`, chainId: LASNA, hash: c.hash, tone: c.fired ? "veto" : "info" });
         if (c.fired) {
           upsert({ id: `${prefix}-v${BASE}`, label: "Base Sepolia guardian pauses", status: "live" });
           upsert({ id: `${prefix}-v${UNI}`, label: "Unichain Sepolia guardian pauses", status: "live" });

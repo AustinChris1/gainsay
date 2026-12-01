@@ -124,6 +124,37 @@ async function reactiveSaw(kind: "venue" | "feed", chainId: ChainId, target: Add
   return priceWad > 0n && now - updatedAt < BigInt(STALE_SECONDS);
 }
 
+/**
+ * Testnet pools only trade when we trade them, and the contract ignores a pool older than an hour.
+ * Before a replay, re-post any feed and nudge any pool the reactive contract has not seen recently.
+ */
+export async function freshen(): Promise<SentTx[]> {
+  const sent: SentTx[] = [];
+  const honest = { lrt: BigInt(HONEST.lrt) * WAD, yusd: (113n * WAD) / 100n };
+  await Promise.all(
+    ([BASE, UNI] as const).map(async (chainId) => {
+      const d = chainDep[chainId];
+      for (const [feed, usd, name] of [
+        [d.feedLRT, HONEST.lrt, "LRT"],
+        [d.feedYUSD, HONEST.yusd, "YUSD"],
+      ] as const) {
+        if (!(await reactiveSaw("feed", chainId, feed as Address))) sent.push(await postAnswer(chainId, feed as Address, answer(usd), `${name} feed heartbeat`));
+      }
+      for (const [pool, wad, name] of [
+        [d.lrtPool, honest.lrt, "LRT"],
+        [d.yusdPool, honest.yusd, "YUSD"],
+      ] as const) {
+        if (await reactiveSaw("venue", chainId, d.poolManager as Address, pool.id as Hex)) continue;
+        const cur = await poolPrice(chainId, pool);
+        const nudge = cur >= wad ? (wad * 999n) / 1000n : (wad * 1001n) / 1000n;
+        const s = await swapTo(chainId, pool, nudge, `${name} pool fresh print`);
+        if (s) sent.push(s);
+      }
+    }),
+  );
+  return sent;
+}
+
 /** Puts every feed and pool back at the honest price, unpauses as comptroller admin, and re-arms the latch. */
 export async function restore(): Promise<SentTx[]> {
   const sent: SentTx[] = [];

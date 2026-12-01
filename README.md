@@ -104,7 +104,7 @@ Lasna's block clock can read about a second behind Base, so a Lasna timestamp ma
 | Uniswap v4 PoolManager (canonical) | Base Sepolia | `0x05E73354cFDd6745C338b50BcFDfA3Aa6fA03408` |
 | Uniswap v4 PoolManager (canonical) | Unichain Sepolia | `0x00B036B58a818B1BC34d502D3fE730Db729e62AC` |
 
-Every address is in [`deployments/`](deployments). The same deployer at the same nonce produces the same address on different chains, so a few addresses repeat across chains (for example, Base's cUSDC and the Lasna reactive contract): they are different contracts. v1 addresses and runs are kept in [`deployments/v1`](deployments/v1).
+GainsayReactive and both GainsayGuardians are source-verified on [Sourcify](https://sourcify.dev) (exact match). Every address is in [`deployments/`](deployments). The same deployer at the same nonce produces the same address on different chains, so a few addresses repeat across chains (for example, Base's cUSDC and the Lasna reactive contract): they are different contracts. v1 addresses and runs are kept in [`deployments/v1`](deployments/v1).
 
 ## What it does not do
 

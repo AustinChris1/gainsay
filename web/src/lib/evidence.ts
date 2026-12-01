@@ -111,7 +111,7 @@ export const INCIDENTS: Incident[] = [
     reality: "about $0.63",
     realityNote: "secondary market",
     cost: "Traders bought cheap and borrowed at the oracle price. Fluid absorbed over $10M of bad debt in a day; 15 Morpho vaults were exposed.",
-    gainsay: "Every fresh pool, on two chains, at least 3% under the oracle: the peg rule fires.",
+    gainsay: "Every fresh pool, at least two (one per chain here), 3% or more under the oracle: the peg rule fires.",
     rule: "Peg",
     direction: "above",
     sources: [
@@ -128,7 +128,7 @@ export const INCIDENTS: Incident[] = [
     claimNote: "hardcoded",
     reality: "$0.26",
     realityNote: "24-hour low",
-    cost: "Liquidations never fired, so borrowers drained the USDC lenders had supplied. About $285M of linked debt was mapped.",
+    cost: "Liquidations never fired, so borrowers drained the USDC lenders had supplied. Pharos maps about $285M of linked debt.",
     gainsay: "Same peg rule: the pools disagree with the hardcoded dollar, so posting xUSD and borrowing against it stop.",
     rule: "Peg",
     direction: "above",
@@ -166,7 +166,7 @@ export const LIMITS = [
   },
   {
     title: "A pushed pool can cause a pause.",
-    body: "That costs the attacker real liquidity and buys them nothing: a pause never moves funds, and only an admin lifts it.",
+    body: "A pool only votes if its in-range liquidity clears a floor, but that floor is Uniswap's raw L, not dollars, and a concentrated position can clear it cheaply. A pause never moves funds, and only an admin lifts it.",
   },
   {
     title: "The price feed here is a stand-in.",

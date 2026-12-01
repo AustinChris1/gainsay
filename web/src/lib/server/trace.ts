@@ -77,3 +77,19 @@ export async function findTrace(origin: Hash, from: Marks): Promise<TraceResult>
   }
   return { checked, vetoes: vetoes.sort((a, b) => a.chainId - b.chainId) };
 }
+
+/** Seconds since the reactive contract last evaluated anything (Infinity if not in the last ~10 minutes of Lasna blocks). */
+export async function secondsSinceLastCheck(): Promise<number> {
+  const c = pub(LASNA);
+  const head = await c.getBlockNumber();
+  const logs = await c.getContractEvents({
+    address: dep.lasna.reactive as Address,
+    abi: reactiveAbi,
+    eventName: "Checked",
+    fromBlock: head > 600n ? head - 600n : 0n,
+    toBlock: head,
+  });
+  const last = logs.at(-1);
+  if (!last) return Infinity;
+  return Math.max(0, Math.floor(Date.now() / 1000) - (await blockTs(LASNA, last.blockNumber!)));
+}

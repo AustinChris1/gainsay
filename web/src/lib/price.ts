@@ -35,7 +35,7 @@ export const wadToNumber = (w: bigint | string) => Number(BigInt(w)) / 1e18;
 export type Judgement = { verdict: 0 | 1 | 2; rule: 0 | 1 | 2; ratios: number[] };
 
 /** The same decision GainsayReactive.judge() makes, in floating point, for the interactive explainer. */
-export function judge(oracle: number, markets: number[], p = PARAMS): Judgement {
+export function judge(oracle: number, markets: number[], p: { grossRatio: number; pegBps: number; minPegVenues: number } = PARAMS): Judgement {
   const ratios = markets.filter((m) => m > 0).map((m) => oracle / m);
   const band = p.pegBps / 10_000;
   if (ratios.some((r) => r >= p.grossRatio)) return { verdict: 1, rule: 1, ratios };

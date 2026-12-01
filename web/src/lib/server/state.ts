@@ -18,6 +18,7 @@ export type ChainState = {
 };
 export type SystemState = {
   at: number;
+  blocks: Record<string, string>;
   chains: ChainState[];
   reactive: { address: Address; latched: { lrt: number; yusd: number }; balance: number; debt: number };
   calm: boolean;
@@ -77,7 +78,14 @@ async function readReactive() {
 const near = (a: number, b: number, tol: number) => Math.abs(a - b) <= b * tol;
 
 export async function readState(): Promise<SystemState> {
-  const [base, uni, reactive] = await Promise.all([readChain(BASE), readChain(UNI), readReactive()]);
+  const [base, uni, reactive, bB, bU, bL] = await Promise.all([
+    readChain(BASE),
+    readChain(UNI),
+    readReactive(),
+    pub(BASE).getBlockNumber(),
+    pub(UNI).getBlockNumber(),
+    pub(LASNA).getBlockNumber(),
+  ]);
   const reasons: string[] = [];
   for (const ch of [base, uni]) {
     const name = ch.chainId === BASE ? "Base Sepolia" : "Unichain Sepolia";
@@ -87,5 +95,5 @@ export async function readState(): Promise<SystemState> {
   }
   if (reactive.latched.lrt || reactive.latched.yusd) reasons.push("a verdict is latched on Lasna");
   if (reactive.debt > 0) reasons.push("the reactive contract is in debt");
-  return { at: Date.now(), chains: [base, uni], reactive, calm: reasons.length === 0, calmReasons: reasons };
+  return { at: Date.now(), blocks: { [BASE]: bB.toString(), [UNI]: bU.toString(), [LASNA]: bL.toString() }, chains: [base, uni], reactive, calm: reasons.length === 0, calmReasons: reasons };
 }

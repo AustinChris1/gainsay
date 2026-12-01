@@ -31,7 +31,7 @@ export function Nav({ active }: { active?: "home" | "live" }) {
             className="group inline-flex h-10 items-center gap-2 rounded-full bg-paper px-4 font-medium text-ink transition-transform duration-300 ease-out-expo hover:-translate-y-px active:translate-y-0"
           >
             <Radio size={15} className="text-veto-deep" aria-hidden />
-            Live console
+            Launch app
           </Link>
         </div>
       </nav>

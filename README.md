@@ -4,7 +4,7 @@
 
 Gainsay is a Reactive Network contract that watches a lending market's price feed and the live Uniswap v4 pools for the same asset on Base Sepolia and Unichain Sepolia. When the feed and the pools disagree, one `react()` on Reactive Lasna asks a pause guardian on **both** chains to stop the actions that profit from the disagreement. No keeper, no off-chain key.
 
-- **Live site:** https://gainsay-three.vercel.app (live console: https://gainsay-three.vercel.app/live, every button sends real testnet transactions)
+- **Live site:** https://gainsay-three.vercel.app (live console: https://gainsay-three.vercel.app/live, every button sends real testnet transactions; one replay at a time, and only the visitor who started a replay can continue or reset it before it goes quiet)
 - **Track:** Every Second Counts (Base Sepolia, Unichain Sepolia, Reactive Lasna)
 - **Demo video:** _link added at submission_
 
@@ -41,9 +41,9 @@ Unichain Sepolia           │     judge(): gross | peg | none        └─> Ga
 | Rule | Fires when | Shape it catches |
 |---|---|---|
 | Gross | any one fresh, deep pool is 10x or more away from the oracle | an oracle malfunction (wrsETH, cbETH) |
-| Peg | every fresh pool, at least 2 and on different chains, is 3% or more away | a depeg (Resolv, xUSD); one pool alone is treated as a wick |
+| Peg | every fresh pool, at least 2, is 3% or more away | a depeg (Resolv, xUSD); one pool alone is treated as a wick. The contract counts pools, not chains: this deployment lists one pool per chain, so here 2 means both chains |
 
-A pool's price only counts if it traded in the last hour **and** its last `Swap` reported at least `minLiquidity` in range, so one thin pool cannot vote.
+A pool's price only counts if it traded in the last hour **and** its last `Swap` reported at least `minLiquidity` in range, so one thin pool cannot vote. `minLiquidity` is Uniswap's raw in-range liquidity `L` (here half of what was seeded: `4e15` for LRT, `2e17` for YUSD), not a dollar depth: liquidity concentrated around one tick can clear it with little capital.
 
 **What gets paused** ([`GainsayGuardian`](src/guard/GainsayGuardian.sol), the comptroller's `pauseGuardian`):
 
@@ -109,6 +109,7 @@ GainsayReactive and both GainsayGuardians are source-verified on [Sourcify](http
 ## What it does not do
 
 - **It cannot stop a transaction in the same block as the bad print**, or one that lands before its own loop completes.
+- **The liquidity floor is not a dollar floor.** It reads Uniswap's in-range `L` from the last swap; a concentrated position near the current tick clears it cheaply, so a pushed pool can still cause a pause (never a loss of funds).
 - **It does not catch the oracle and the pools moving together.** Watching deep pools on two chains raises the cost of that attack; it does not remove it.
 - **It pauses with the levers Compound v2 has:** per-market mint and borrow, one global seize. An overpriced asset pauses borrowing on every market; an underpriced one pauses every liquidation until an admin lifts it. Protocols with per-collateral controls could narrow this.
 - **The price feed is a stand-in.** Nobody runs a Chainlink feed for test tokens, so the operator posts it; it emits Chainlink's exact `AnswerUpdated` event. Tokens and markets are test deployments; the pools are on the canonical v4 PoolManagers. Testnet only, unaudited.

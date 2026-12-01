@@ -26,7 +26,7 @@ const blocked = MOONWELL.filter((m) => m.offset > p95).length;
 const STEPS = [
   { t: "05:44:55 UTC", h: "Moonwell's wrsETH feed prints 1,649,934.6 ETH.", b: "One token, priced at about $5.8 billion, on Base." },
   { t: "same second", h: "Every pool still trades it at about 1 ETH.", b: "Two witnesses, two prices. Nothing on-chain compares them." },
-  { t: "+2s to +28s", h: "Twelve borrows drain $3.7M.", b: "The first lands two seconds after the print. A human pauses the markets afterwards." },
+  { t: "+2s to +28s", h: "Twelve borrows. $3.7M of bad debt.", b: "The first lands two seconds after the print. A human pauses the markets afterwards." },
   {
     t: `+${p50}s p50, +${p95}s p90`,
     h: `With Gainsay the bar comes down. ${blocked} of 12 borrows bounce.`,

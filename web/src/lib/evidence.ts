@@ -11,7 +11,7 @@ type Trace = {
   wallMs?: Record<string, number>;
 };
 type Attempt = { label: string; hash: string; chainId: number; reverted: boolean; reason?: string };
-type Run = { file: string; scenario: string; trace?: Trace; firstPool?: Trace; secondPool?: Trace; attempts?: Attempt[]; loops?: Trace[] };
+type Run = { file: string; version: number; scenario: string; trace?: Trace; firstPool?: Trace; secondPool?: Trace; attempts?: Attempt[]; loops?: Trace[] };
 
 export const runs = evidence.runs as unknown as Run[];
 
@@ -24,9 +24,13 @@ export function allLoops(): Trace[] {
   return out;
 }
 
+/** Replays against the deployed (v2) contracts, newest first. */
 export function replays() {
-  return runs.filter((r) => r.scenario !== "latency");
+  return runs.filter((r) => r.version === 2 && r.scenario !== "latency").reverse();
 }
+
+export type Moonwell = { chain: string; total: number; atP50: number; p50Seconds: number; distribution: Record<string, number>; elevenPlus: number; loops: number };
+export const moonwell = report.moonwell as Moonwell;
 
 /**
  * Moonwell wrsETH exploit, Base, 4 Nov 2025 (forum.moonwell.fi/t/wrseth-oracle-malfunction-11-4-25/2017).
@@ -149,8 +153,12 @@ export const INCIDENTS: Incident[] = [
 
 export const LIMITS = [
   {
-    title: "It cannot stop a transaction in the same block as the bad print.",
-    body: "Moonwell's first borrow landed 2 seconds after the print. At the measured p95 that one still gets through; the next 11 do not.",
+    title: "It cannot stop a transaction that lands before its own loop completes.",
+    body: "Moonwell's first borrow landed 2 seconds after the print. In a loop that takes +2 s that one still gets through; the next 11 do not.",
+  },
+  {
+    title: "Lasna sometimes stalls.",
+    body: "In 1 of 41 measured loops Lasna took about 29 seconds to react, and in that loop every Moonwell borrow would have landed first. The stall is in the published numbers, not filtered out.",
   },
   {
     title: "It does not catch the oracle and the pools moving together.",

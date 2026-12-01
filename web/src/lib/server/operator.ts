@@ -31,7 +31,9 @@ async function send(
 ): Promise<SentTx> {
   const w = wallet(chainId);
   const data = encodeFunctionData({ abi: call.abi, functionName: call.functionName, args: call.args ?? [] });
-  const hash = await w.sendTransaction({ to: call.to, data, gas: call.gas, chain: w.chain, account: w.account });
+  // Lasna rejects a zero priority fee.
+  const tip = chainId === LASNA ? { maxPriorityFeePerGas: 1_000_000_000n } : {};
+  const hash = await w.sendTransaction({ to: call.to, data, gas: call.gas, chain: w.chain, account: w.account, ...tip });
   const r = await pub(chainId).waitForTransactionReceipt({ hash, pollingInterval: 250, timeout: 60_000 });
   return { chainId, hash, label, reverted: r.status !== "success", blockTimestamp: await blockTs(chainId, r.blockNumber) };
 }

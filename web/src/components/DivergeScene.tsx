@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { MOONWELL, report } from "@/lib/evidence";
+import { MOONWELL, moonwell, report } from "@/lib/evidence";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -20,7 +20,7 @@ const y = (eth: number) => PAD.t + (1 - (Math.log10(eth) - LOG0) / (LOG1 - LOG0)
 
 const BAD = 1_649_934.6;
 const p50 = report["Base Sepolia"].p50s;
-const p95 = report["Base Sepolia"].p95s;
+const p95 = report["Base Sepolia"].p90s; // the bar sits at p90; the stall is stated, not hidden
 const blocked = MOONWELL.filter((m) => m.offset > p95).length;
 
 const STEPS = [
@@ -28,9 +28,9 @@ const STEPS = [
   { t: "same second", h: "Every pool still trades it at about 1 ETH.", b: "Two witnesses, two prices. Nothing on-chain compares them." },
   { t: "+2s to +28s", h: "Twelve borrows drain $3.7M.", b: "The first lands two seconds after the print. A human pauses the markets afterwards." },
   {
-    t: `+${p50}s p50, +${p95}s p95`,
+    t: `+${p50}s p50, +${p95}s p90`,
     h: `With Gainsay the bar comes down. ${blocked} of 12 borrows bounce.`,
-    b: `Measured over ${report.loops} live loops on Base Sepolia: feed print, Lasna reaction, guardian pause.`,
+    b: `In ${moonwell.elevenPlus} of ${moonwell.loops} live loops on Base Sepolia, 11 or 12 would have reverted. One loop stalled on Lasna for about 29 s and stopped none.`,
   },
 ];
 
@@ -122,7 +122,7 @@ export function DivergeScene() {
             <a className="underline hover:text-paper" href="https://forum.moonwell.fi/t/wrseth-oracle-malfunction-11-4-25/2017" target="_blank" rel="noreferrer">
               Moonwell&apos;s post-mortem
             </a>
-            . Gainsay&apos;s bar is the measured p95, not an estimate.
+            . Gainsay&apos;s bar is the measured p90 on Base Sepolia, not an estimate.
           </p>
         </div>
 
@@ -159,7 +159,7 @@ export function DivergeScene() {
               <rect x={x(p95) - 5} y={PAD.t} width={10} height={H - PAD.t - PAD.b} rx={5} fill="#ff6b42" />
               <line x1={x(p50)} x2={x(p50)} y1={PAD.t} y2={H - PAD.b} stroke="#ff6b42" strokeWidth={1.5} strokeDasharray="3 5" />
               <text x={x(p95) + 12} y={PAD.t + 14} className="fill-veto font-mono text-[12px]">
-                borrow paused, +{p95}s p95
+                borrow paused, +{p95}s p90
               </text>
             </g>
 
@@ -204,7 +204,7 @@ export function DivergeScene() {
             </div>
           )}
           <figcaption id="diverge-cap" className="sr-only">
-            Oracle price of wrsETH jumps from 1 ETH to 1,649,934.6 ETH at 05:44:55 UTC while the market stays near 1 ETH. Twelve exploit borrows follow between 2 and 28 seconds later. Gainsay pauses borrowing at {p95} seconds (p95), so {blocked} of the 12 would revert.
+            Oracle price of wrsETH jumps from 1 ETH to 1,649,934.6 ETH at 05:44:55 UTC while the market stays near 1 ETH. Twelve exploit borrows follow between 2 and 28 seconds later. Gainsay pauses borrowing at {p95} seconds (p90 of measured loops), so {blocked} of the 12 would revert.
           </figcaption>
         </figure>
       </div>

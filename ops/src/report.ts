@@ -30,71 +30,82 @@ function pct(xs: number[], p: number) {
 }
 
 export function collectLoops(): LoopTrace[] {
-  const dir = resolve(ROOT, "deployments", "runs");
-  let files: string[] = [];
-  try {
-    files = readdirSync(dir).filter((f) => f.endsWith(".json"));
-  } catch {
-    return [];
-  }
+  // v1 and v2 share the same loop path (feed -> Lasna react -> two guardian callbacks), so both count.
   const loops: LoopTrace[] = [];
-  for (const f of files) {
-    const run = JSON.parse(readFileSync(resolve(dir, f), "utf8"));
-    const candidates: LoopTrace[] = [...(run.loops ?? []), run.trace, run.secondPool].filter(Boolean);
-    for (const t of candidates) if (t?.vetoes?.length) loops.push(t);
+  for (const sub of [["deployments", "v1", "runs"], ["deployments", "runs"]]) {
+    const dir = resolve(ROOT, ...sub);
+    let files: string[] = [];
+    try {
+      files = readdirSync(dir).filter((f) => f.endsWith(".json"));
+    } catch {
+      continue;
+    }
+    for (const f of files) {
+      const run = JSON.parse(readFileSync(resolve(dir, f), "utf8"));
+      const candidates: LoopTrace[] = [...(run.loops ?? []), run.trace, run.secondPool].filter(Boolean);
+      for (const t of candidates) if (t?.vetoes?.length === 2) loops.push(t);
+    }
   }
   return loops;
 }
 
+const STALL_SECONDS = 5;
+
 export function report() {
   const loops = collectLoops();
-  const stats: Record<string, unknown> = { loops: loops.length };
+  const stats: Record<string, unknown> = { loops: loops.length, stallSeconds: STALL_SECONDS };
   const lines: string[] = [];
 
   lines.push("# Measured loop latency", "");
-  lines.push(`Full loops measured: **${loops.length}** (origin transaction → Lasna reactive transaction → guardian callback).`, "");
-  lines.push("| Destination | p50 on-chain | p95 on-chain | p50 wall | p95 wall | max wall |", "|---|---|---|---|---|---|");
+  lines.push(`Full loops measured: **${loops.length}** (origin transaction, Lasna reactive transaction, both guardian callbacks), across v1 and v2.`, "");
+  lines.push("| Destination | p50 | p90 | p95 | max | p50 wall | p90 wall | stalls over 5s |", "|---|---|---|---|---|---|---|---|");
 
-  let baseP95 = 0;
   for (const [chainId, name] of [[BASE, "Base Sepolia"], [UNI, "Unichain Sepolia"]] as const) {
     const sec = loops.map((l) => l.onChainSeconds?.[chainId]).filter((x): x is number => x !== undefined);
     const ms = loops.map((l) => l.wallMs?.[chainId]).filter((x): x is number => x !== undefined);
     const row = {
       n: sec.length,
       p50s: pct(sec, 50),
+      p90s: pct(sec, 90),
       p95s: pct(sec, 95),
+      maxs: Math.max(...sec),
       p50ms: pct(ms, 50),
+      p90ms: pct(ms, 90),
       p95ms: pct(ms, 95),
       maxms: Math.max(...ms),
+      stalls: sec.filter((x) => x > STALL_SECONDS).length,
     };
     stats[name] = row;
-    if (chainId === BASE) baseP95 = row.p95s;
-    lines.push(`| ${name} (n=${row.n}) | ${row.p50s}s | ${row.p95s}s | ${row.p50ms}ms | ${row.p95ms}ms | ${row.maxms}ms |`);
+    lines.push(`| ${name} (n=${row.n}) | +${row.p50s}s | +${row.p90s}s | +${row.p95s}s | +${row.maxs}s | ${row.p50ms}ms | ${row.p90ms}ms | ${row.stalls} |`);
   }
+
+  // Moonwell was on Base: for every measured loop, how many of the 12 exploit borrows land after the pause?
+  const baseSec = loops.map((l) => l.onChainSeconds?.[BASE]).filter((x): x is number => x !== undefined);
+  const perLoop = baseSec.map((L) => MOONWELL.filter((t) => t.offset > L).length);
+  const dist: Record<string, number> = {};
+  for (const b of perLoop) dist[b] = (dist[b] ?? 0) + 1;
+  const p50 = pct(baseSec, 50);
+  const atP50 = MOONWELL.filter((t) => t.offset > p50).length;
+  const elevenPlus = perLoop.filter((b) => b >= 11).length;
 
   lines.push(
     "",
-    "On-chain = destination block timestamp minus origin block timestamp (whole seconds).",
-    "Wall = time the callback was first seen minus time the origin receipt was seen, polled every 250 ms.",
-    "Lasna's block clock can read about one second behind the origin chain, so a Lasna timestamp may precede its origin; latency is always destination minus origin, never through Lasna's clock.",
+    "Block-time columns are destination block timestamp minus origin block timestamp, in whole seconds. Wall = callback first seen minus origin receipt seen, polled every 250 ms.",
+    "A stall is a loop where Lasna took more than 5 s to react. Lasna's block clock can also read about one second behind the origin chain, so latency is always destination minus origin, never through Lasna's clock.",
     "",
     "## Mapped onto the Moonwell wrsETH exploit (Base, 4 Nov 2025)",
     "",
-    `Bad print at 05:44:55 UTC on Base. A borrow is counted as blocked if it landed more than Base Sepolia's p95 on-chain loop (${baseP95}s) after the print. This is a count of transactions, not a share of the $3.7M.`,
+    "Bad print at 05:44:55 UTC on Base; 12 exploit borrows from +2 s to +28 s. For each measured loop on Base Sepolia, a borrow counts as blocked if it landed after the pause. This is a count of transactions, not a share of the $3.7M.",
     "",
-    "| Time (UTC) | Seconds after print | Borrowed | With Gainsay |",
-    "|---|---|---|---|",
+    "| Borrows blocked (of 12) | Loops |",
+    "|---|---|",
+    ...Object.entries(dist)
+      .sort((a, b) => Number(b[0]) - Number(a[0]))
+      .map(([k, v]) => `| ${k} | ${v} |`),
+    "",
+    `In **${elevenPlus} of ${baseSec.length}** loops, 11 or more of the 12 borrows would have reverted. At the median loop (+${p50}s) that is ${atP50} of 12. When the loop takes +2 s, the first and largest line (1,206,000 cbXRP at +2 s) lands in the same second as the pause and is counted as getting through. A stalled loop blocks fewer, none in the slowest one recorded.`,
   );
-  let blocked = 0;
-  for (const tx of MOONWELL) {
-    const ok = tx.offset > baseP95;
-    if (ok) blocked++;
-    lines.push(`| ${tx.at} | +${tx.offset}s | ${tx.borrowed} | ${ok ? "blocked (borrow paused)" : "lands before the pause"} |`);
-  }
-  const first = MOONWELL.find((t) => t.offset <= baseP95);
-  lines.push("", `**${blocked} of ${MOONWELL.length}** exploit transactions land after the pause at the measured p95.`);
-  if (first) lines.push(`The one that does not is the first and largest line, ${first.borrowed} at +${first.offset}s: Gainsay cannot stop a borrow that lands before its own loop completes.`);
-  stats.moonwell = { blocked, total: MOONWELL.length, thresholdSeconds: baseP95, chain: "Base Sepolia", missed: first ?? null };
+  stats.moonwell = { chain: "Base Sepolia", total: MOONWELL.length, atP50, p50Seconds: p50, distribution: dist, elevenPlus, loops: baseSec.length };
 
   writeFileSync(resolve(ROOT, "deployments", "report.json"), JSON.stringify(stats, null, 2));
   writeFileSync(resolve(ROOT, "LATENCY.md"), lines.join("\n") + "\n");

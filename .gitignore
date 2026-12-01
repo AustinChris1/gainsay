@@ -7,3 +7,5 @@ dist/
 broadcast/*/*/dry-run/
 broadcast/**/dry-run/
 ops/node_modules/
+.impeccable/review/
+deployments/.dev.log

@@ -107,7 +107,7 @@ export async function calm(opts: { touch?: boolean } = {}) {
     const latched = (await rc.pub.readContract({ address: rc.address, abi: reactiveAbi, functionName: "latched", args: [asset] })) as number;
     if (latched !== 0) {
       const sentAt = Date.now();
-      const hash = await rc.wallet.writeContract({ address: rc.address, abi: reactiveAbi, functionName: "rearm", args: [asset], chain: rc.chain, account: rc.wallet.account! });
+      const hash = await rc.wallet.writeContract({ address: rc.address, abi: reactiveAbi, functionName: "rearm", args: [asset], chain: rc.chain, account: rc.wallet.account!, maxPriorityFeePerGas: 1_000_000_000n });
       await rc.pub.waitForTransactionReceipt({ hash });
       console.log(`  rearmed asset ${asset} (${Date.now() - sentAt}ms)`);
     }
@@ -283,6 +283,7 @@ export async function latency(n: number) {
     const w = Object.entries(t.wallMs ?? {}).map(([c, v]) => `${c}:${v}ms`).join(" ");
     console.log(`  loop ${i + 1}/${n}  on-chain ${s}  wall ${w}`);
   }
+  const file = save("latency", { scenario: "latency", n, loops });
   await calm();
-  return save("latency", { scenario: "latency", n, loops });
+  return file;
 }

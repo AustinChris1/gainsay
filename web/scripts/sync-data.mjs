@@ -17,10 +17,14 @@ writeFileSync(
   JSON.stringify({ base: read("84532.json"), unichain: read("1301.json"), lasna: read("lasna.json") }, null, 2),
 );
 
-const runs = readdirSync(resolve(src, "runs"))
-  .filter((f) => f.endsWith(".json"))
-  .sort()
-  .map((f) => ({ file: f, ...read(`runs/${f}`) }));
+const list = (dir, version) =>
+  existsSync(resolve(src, dir))
+    ? readdirSync(resolve(src, dir))
+        .filter((f) => f.endsWith(".json"))
+        .sort()
+        .map((f) => ({ file: f, version, ...read(`${dir}/${f}`) }))
+    : [];
+const runs = [...list("v1/runs", 1), ...list("runs", 2)];
 const slim = (k, v) => (k === "receipt" ? undefined : v);
 writeFileSync(resolve(out, "evidence.json"), JSON.stringify({ report: read("report.json"), runs }, slim, 2));
 console.log(`sync-data: ${runs.length} runs`);

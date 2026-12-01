@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { allLoops, replays, report } from "@/lib/evidence";
+import { allLoops, moonwell, replays, report } from "@/lib/evidence";
 import { BASE, LASNA, UNI, RULE, VERDICT, chainMeta, dep, txUrl, addrUrl } from "@/lib/config";
 
 const W = 1000;
@@ -67,6 +67,11 @@ function LatencyStrip() {
                   >
                     <rect x={x(ms) - 8} y={cy + jitter - 8} width={16} height={16} fill="transparent" />
                     <circle cx={x(ms)} cy={cy + jitter} r={active ? 6.5 : 4.5} fill={m.color} stroke="#0e1116" strokeWidth={2} />
+                    {ms > MAX_MS && (
+                      <text x={x(ms) - 10} y={cy + jitter + 4} textAnchor="end" className="fill-muted font-mono text-[10.5px]">
+                        stall {(ms / 1000).toFixed(1)}s
+                      </text>
+                    )}
                   </a>
                 );
               })}
@@ -91,7 +96,7 @@ function LatencyStrip() {
           );
         })()}
       <figcaption id="lat-cap" className="mt-2 text-xs text-dim">
-        Each dot is one full loop: time from the origin transaction&apos;s receipt to the guardian&apos;s callback being seen, polled every 250 ms. Solid line p50, dashed p95.
+        Each dot is one full loop, v1 and v2 together: time from the origin transaction&apos;s receipt to the guardian&apos;s callback being seen, polled every 250 ms. Solid line p50, dashed p95.
       </figcaption>
     </figure>
   );
@@ -182,7 +187,7 @@ function Contracts() {
 }
 
 export function Proof() {
-  const m = report.moonwell as { blocked: number; total: number; thresholdSeconds: number; missed?: { borrowed: string; offset: number } | null };
+  const m = moonwell;
   return (
     <section id="proof" aria-labelledby="proof-h" className="scroll-mt-16 border-t border-line">
       <div className="mx-auto max-w-[1320px] px-5 py-24 sm:px-8 sm:py-32">
@@ -191,8 +196,8 @@ export function Proof() {
             Every claim on this page is a transaction.
           </h2>
           <p className="max-w-[58ch] leading-relaxed text-muted">
-            At Base Sepolia&apos;s measured p95 (+{m.thresholdSeconds}s), {m.blocked} of Moonwell&apos;s {m.total} exploit borrows would have reverted.
-            {m.missed ? ` The one that gets through is the first and largest, ${m.missed.borrowed} at +${m.missed.offset}s: a borrow that lands before the loop completes cannot be stopped.` : ""}
+            Replayed against each of the {m.loops} measured loops on Base Sepolia, Moonwell&apos;s exploit loses 11 or 12 of its {m.total} borrows in {m.elevenPlus}. In the one loop where
+            Lasna stalled for about 29 seconds, it loses none. Every number links to its transaction.
           </p>
         </div>
 

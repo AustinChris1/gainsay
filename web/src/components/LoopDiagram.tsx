@@ -95,7 +95,7 @@ export function LoopDiagram() {
           ))}
         </dl>
         <p className="mt-4 text-xs text-dim">
-          {report.loops} full loops, origin transaction to guardian callback, measured on live testnets. Lasna&apos;s block clock can read about a second behind Base, so latency is
+          {report.loops} full loops, origin transaction to guardian callback, measured on live testnets. {report["Base Sepolia"].stalls} stalled on Lasna (max +{report["Base Sepolia"].maxs}s) and is included. Lasna&apos;s block clock can read about a second behind Base, so latency is
           always destination minus origin.
         </p>
       </div>

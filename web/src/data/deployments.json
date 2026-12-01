@@ -1,0 +1,88 @@
+{
+  "base": {
+    "cLRT": "0xCA4Db24Ef2c9a4b2bc7045F57fc76A60Ea1BfF67",
+    "cUSDC": "0x5d92B50F8a27307C35Bfd5BCF4A62D618cF33e58",
+    "cYUSD": "0x0aA75dF41042586E557542DDf5CFd82D1c9b1e21",
+    "callbackProxy": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
+    "chainId": 84532,
+    "comptroller": "0x9243c9211d78FAAf3B99AE8b702E5F5D9F6674c3",
+    "deployer": "0x30CA73e4308af04aa07B4B48fA2aF3697364407c",
+    "feedLRT": "0x7423b08DB54be24d0F8e811181A161F951d27119",
+    "feedUSDC": "0x8Fba58f167bb96Ea4d8Ec90A4Ce20006cbaB4995",
+    "feedYUSD": "0x145B512DBcC61b69225fa4dB492ACe624004a89c",
+    "guardian": "0xc260D9a640a59aC8Ab2E12148F5eEaD653Be0F9F",
+    "lpRouter": "0xB86747a21DFcb57242Ae2E4029f67182297FEd86",
+    "lrt": "0x3068c03f870A6bB75D429793581A0FdE27e5eFf4",
+    "lrtPool": {
+      "assetIsToken0": true,
+      "currency0": "0x3068c03f870A6bB75D429793581A0FdE27e5eFf4",
+      "currency1": "0x4b0f903a7d62C81eC007e9D8aD5A4eD04f34f12B",
+      "decimals0": 18,
+      "decimals1": 6,
+      "fee": 3000,
+      "id": "0xc5ac2d6c993a4258888fb2a8bbabdc6c5a4a301a74db26eebdddebdad1c3b817",
+      "tickSpacing": 60
+    },
+    "poolManager": "0x05E73354cFDd6745C338b50BcFDfA3Aa6fA03408",
+    "priceOracle": "0x18fBDd8825F8a2D1E13a613738eeF73BA0DeAf7C",
+    "reactive": "0x73A586568C8BC8ea0231ad5c88B6B840a2ae6A3A",
+    "swapRouter": "0x2389A03604b806Ce8deCeEb3bda766ee8Fe3773E",
+    "usdc": "0x4b0f903a7d62C81eC007e9D8aD5A4eD04f34f12B",
+    "yusd": "0xDB271e413EEB2a67435AB83C875120C59e7AdD29",
+    "yusdPool": {
+      "assetIsToken0": false,
+      "currency0": "0x4b0f903a7d62C81eC007e9D8aD5A4eD04f34f12B",
+      "currency1": "0xDB271e413EEB2a67435AB83C875120C59e7AdD29",
+      "decimals0": 6,
+      "decimals1": 18,
+      "fee": 3000,
+      "id": "0x022f3a99e8f7a5d009257202eac463ce6a7197ea9a5dc772ccbedb947d85465c",
+      "tickSpacing": 60
+    }
+  },
+  "unichain": {
+    "cLRT": "0x85Bb250b8661Fc87E5D085D337f2d28fDE997B86",
+    "cUSDC": "0x9243c9211d78FAAf3B99AE8b702E5F5D9F6674c3",
+    "cYUSD": "0x5d92B50F8a27307C35Bfd5BCF4A62D618cF33e58",
+    "callbackProxy": "0x775c9B990ADe401060B78D0e98684eEf8d2466C1",
+    "chainId": 1301,
+    "comptroller": "0x145B512DBcC61b69225fa4dB492ACe624004a89c",
+    "deployer": "0x30CA73e4308af04aa07B4B48fA2aF3697364407c",
+    "feedLRT": "0x83DFa3cBCF9AA4d4Da0Acec963A5470c69A48721",
+    "feedUSDC": "0xDEe4e701A9FA29E6f23Fc876bcDc90d7fEc30408",
+    "feedYUSD": "0x8Fba58f167bb96Ea4d8Ec90A4Ce20006cbaB4995",
+    "guardian": "0x9B6ac9fF5a5cB5df550608De3D72aE67492Be368",
+    "lpRouter": "0xe3c66D175aB7647B9e1567F676d6e63130105C61",
+    "lrt": "0x3123a90CA4a3735A29Ac4C20C608FdAAE1A9238D",
+    "lrtPool": {
+      "assetIsToken0": true,
+      "currency0": "0x3123a90CA4a3735A29Ac4C20C608FdAAE1A9238D",
+      "currency1": "0x73A586568C8BC8ea0231ad5c88B6B840a2ae6A3A",
+      "decimals0": 18,
+      "decimals1": 6,
+      "fee": 3000,
+      "id": "0xf742219c12d0a80ddf48d9ff5e42acf784f420802fa3e5378f9a65bfc7c22818",
+      "tickSpacing": 60
+    },
+    "poolManager": "0x00B036B58a818B1BC34d502D3fE730Db729e62AC",
+    "priceOracle": "0x7423b08DB54be24d0F8e811181A161F951d27119",
+    "reactive": "0x73A586568C8BC8ea0231ad5c88B6B840a2ae6A3A",
+    "swapRouter": "0x4734760C28d485796665eD53d50d51780A05d738",
+    "usdc": "0x73A586568C8BC8ea0231ad5c88B6B840a2ae6A3A",
+    "yusd": "0x4b0f903a7d62C81eC007e9D8aD5A4eD04f34f12B",
+    "yusdPool": {
+      "assetIsToken0": true,
+      "currency0": "0x4b0f903a7d62C81eC007e9D8aD5A4eD04f34f12B",
+      "currency1": "0x73A586568C8BC8ea0231ad5c88B6B840a2ae6A3A",
+      "decimals0": 18,
+      "decimals1": 6,
+      "fee": 3000,
+      "id": "0x15a2b2d68200f28e3a0a43ee173d1f02f17571bf53f15db3438a2de80bcf6cbe",
+      "tickSpacing": 60
+    }
+  },
+  "lasna": {
+    "chainId": 5318007,
+    "reactive": "0x73A586568C8BC8ea0231ad5c88B6B840a2ae6A3A"
+  }
+}

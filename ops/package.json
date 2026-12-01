@@ -1,0 +1,17 @@
+{
+  "name": "second-opinion-ops",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "so": "tsx src/cli.ts"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "viem": "^2.58.8"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

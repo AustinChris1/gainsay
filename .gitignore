@@ -6,3 +6,4 @@ node_modules/
 dist/
 broadcast/*/*/dry-run/
 broadcast/**/dry-run/
+ops/node_modules/

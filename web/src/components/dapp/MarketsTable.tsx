@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "motion/react";
-import { Lock, LockOpen } from "lucide-react";
+import { CircleDollarSign, Layers, Lock, LockOpen } from "lucide-react";
 import { BASE, UNI, chainMeta } from "@/lib/config";
 import { fmtPct, fmtUsd, judge } from "@/lib/price";
 import type { LiveState } from "@/hooks/useSystemState";
@@ -23,7 +23,7 @@ function Status({ paused }: { paused: boolean | undefined }) {
 function AssetIcon({ symbol }: { symbol: string }) {
   return (
     <span className={`grid h-8 w-8 place-items-center rounded-full font-display text-[11px] font-bold ${symbol === "LRT" ? "bg-paper text-ink" : "bg-ink-3 text-paper ring-1 ring-line-strong"}`} aria-hidden>
-      {symbol === "LRT" ? "Ξ" : "$"}
+      {symbol === "LRT" ? <Layers size={15} /> : <CircleDollarSign size={15} />}
     </span>
   );
 }

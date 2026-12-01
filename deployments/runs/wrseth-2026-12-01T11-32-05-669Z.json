@@ -1,0 +1,122 @@
+{
+  "scenario": "wrsETH",
+  "trace": {
+    "origin": {
+      "chainId": 84532,
+      "hash": "0x96d4e8022850148be37ec511ba3ff2db8517d44e3456aee003cbcb78e7e3763e",
+      "receipt": {
+        "type": "eip1559",
+        "status": "success",
+        "cumulativeGasUsed": "1447341",
+        "logs": [
+          {
+            "address": "0x7423b08db54be24d0f8e811181a161f951d27119",
+            "topics": [
+              "0x0559884fd3a460db3073b7fc896cc77986f16e378210ded43186175bf646fc5f",
+              "0x00000000000000000000000000000000000000000000000006de8608fb946500",
+              "0x0000000000000000000000000000000000000000000000000000000000000035"
+            ],
+            "data": "0x000000000000000000000000000000000000000000000000000000006b0eaff8",
+            "blockHash": "0x4f13e23a6d4435806387a86739067768b98c94687b3e6f729263082d1c849df7",
+            "blockNumber": "66013979",
+            "blockTimestamp": "1796124664",
+            "transactionHash": "0x96d4e8022850148be37ec511ba3ff2db8517d44e3456aee003cbcb78e7e3763e",
+            "transactionIndex": 8,
+            "logIndex": 13,
+            "removed": false,
+            "blockTimestampMs": "0x1a2315f6318"
+          }
+        ],
+        "logsBloom": "0x00000000000000000000001000000000000000000000000000000000000000000000000000000002000000000000000000000000000200000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000000000000000800000000000000000000000400000000000008000000000480000000400000020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "transactionHash": "0x96d4e8022850148be37ec511ba3ff2db8517d44e3456aee003cbcb78e7e3763e",
+        "transactionIndex": 8,
+        "blockHash": "0x4f13e23a6d4435806387a86739067768b98c94687b3e6f729263082d1c849df7",
+        "blockNumber": "66013979",
+        "gasUsed": "39197",
+        "effectiveGasPrice": "6000000",
+        "blobGasUsed": "44600",
+        "from": "0x30ca73e4308af04aa07b4b48fa2af3697364407c",
+        "to": "0x7423b08db54be24d0f8e811181a161f951d27119",
+        "contractAddress": null,
+        "l1GasPrice": "8",
+        "l1GasUsed": "1600",
+        "l1Fee": "598600070034",
+        "l1BaseFeeScalar": "0x44d",
+        "l1BlobBaseFee": "0x21cb7dbfe",
+        "l1BlobBaseFeeScalar": "0xa118b",
+        "daFootprintGasScalar": "0x1be",
+        "l1FeeScalar": null
+      },
+      "sentAt": 1796124662099,
+      "minedAt": 1796124667113,
+      "blockTimestamp": 1796124664,
+      "reverted": false
+    },
+    "vetoes": [
+      {
+        "chainId": 84532,
+        "hash": "0x5201a159731e7ee98cf189d8f106e647d670fa18402e2fed0404afd6b9a9017e",
+        "blockTimestamp": 1796124666,
+        "seenAt": 1796124673284,
+        "guardian": "0x5B4e01401F4edf0bEcECd519Bc58F920550813b8"
+      },
+      {
+        "chainId": 1301,
+        "hash": "0xd9205d38e643cad3e81096ddbf7ada64b935c3468bb69a5eb164e685a529350a",
+        "blockTimestamp": 1796124667,
+        "seenAt": 1796124673347,
+        "guardian": "0x6aD726Cd69f166e9a15cbaA75a4aB0cb3E4Cd571"
+      }
+    ],
+    "checked": {
+      "chainId": 5318007,
+      "hash": "0x730c53e3536044e9bba2a9bfc339f62000afd4786292c84f293aa8be75abaa07",
+      "blockTimestamp": 1796124664,
+      "seenAt": 1796124671208,
+      "verdict": 1,
+      "rule": 1,
+      "fired": true,
+      "oracleWad": "4949803821960000000000000000",
+      "minMarketWad": "3002999999999999999999",
+      "maxMarketWad": "3002999999999999999999"
+    },
+    "onChainSeconds": {
+      "1301": 3,
+      "84532": 2
+    },
+    "wallMs": {
+      "1301": 6234,
+      "84532": 6171
+    }
+  },
+  "attempts": [
+    {
+      "label": "Base Sepolia: post 0.00065 LRT as collateral",
+      "hash": "0x374a547d9da2290097199d30d4b74784bf09c45999a96732bb1e4dde323ad9c6",
+      "chainId": 84532,
+      "reverted": true,
+      "reason": "mint is paused"
+    },
+    {
+      "label": "Base Sepolia: borrow 100,000 USDC against existing LRT",
+      "hash": "0x3af209fa8a24a15dd72cad0ddee3a6fdfd3e3b882bf65edaa2b3ccc4e39176e5",
+      "chainId": 84532,
+      "reverted": true,
+      "reason": "borrow is paused"
+    },
+    {
+      "label": "Unichain Sepolia: post 0.00065 LRT as collateral",
+      "hash": "0xc208797bccdf05706ace96d9a24f0379bd38a411c62d355a838c06950d506ab3",
+      "chainId": 1301,
+      "reverted": true,
+      "reason": "mint is paused"
+    },
+    {
+      "label": "Unichain Sepolia: borrow 100,000 USDC against existing LRT",
+      "hash": "0x11e4c2bb1ce758508ec7e9df35b145b5e1e5497d805499587ba272a33475b307",
+      "chainId": 1301,
+      "reverted": true,
+      "reason": "borrow is paused"
+    }
+  ]
+}

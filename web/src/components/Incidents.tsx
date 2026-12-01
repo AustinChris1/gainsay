@@ -29,8 +29,8 @@ export function Incidents() {
             return (
               <motion.li
                 key={inc.id}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ y: 18 }}
+                whileInView={{ y: 0 }}
                 viewport={{ once: true, margin: "-12% 0px" }}
                 transition={{ duration: 0.7, delay: i * 0.04, ease: [0.16, 1, 0.3, 1] }}
                 className="grid grid-cols-1 gap-y-4 border-b border-ink/15 py-10 md:grid-cols-[minmax(0,5fr)_minmax(64px,1fr)_minmax(0,5fr)] md:gap-y-0"

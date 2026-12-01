@@ -1,10 +1,11 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
 
 /** The "diverge and stop" mark: one price splits into two readings and a bar comes down where they part. */
 export function Mark({ size = 28, animate = false, className = "" }: { size?: number; animate?: boolean; className?: string }) {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const play = animate && !reduce;
   const ease = [0.16, 1, 0.3, 1] as const;
   return (

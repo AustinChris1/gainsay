@@ -1,6 +1,7 @@
 "use client";
 
-import { animate, useMotionValue, useReducedMotion } from "motion/react";
+import { animate, useMotionValue } from "motion/react";
+import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
 import { useEffect, useRef } from "react";
 import { fmtUsd } from "@/lib/price";
 
@@ -8,7 +9,7 @@ import { fmtUsd } from "@/lib/price";
 export function LiveNumber({ value, className = "", format = fmtUsd }: { value: number | null; className?: string; format?: (n: number) => string }) {
   const mv = useMotionValue(value ?? 0);
   const ref = useRef<HTMLSpanElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const first = useRef(true);
 
   useEffect(() => {

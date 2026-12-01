@@ -1,0 +1,200 @@
+◇ injected env (5) from ..\.env
+
+=== Replay: Moonwell wrsETH (4 Nov 2025) — oracle reads 1,649,934x the market
+calm: honest feeds, pools at market, markets unpaused (admin)
+  bad print $4,949,803,822 per LRT vs $3,000 on both pools
+  origin    https://sepolia.basescan.org/tx/0x96d4e8022850148be37ec511ba3ff2db8517d44e3456aee003cbcb78e7e3763e
+  reactive  https://lasna.reactscan.net/tx/0x730c53e3536044e9bba2a9bfc339f62000afd4786292c84f293aa8be75abaa07  verdict=OVERVALUED rule=GROSS fired=true
+  callback  https://sepolia.basescan.org/tx/0x5201a159731e7ee98cf189d8f106e647d670fa18402e2fed0404afd6b9a9017e  +2s on-chain, 6171ms wall
+  callback  https://sepolia.uniscan.xyz/tx/0xd9205d38e643cad3e81096ddbf7ada64b935c3468bb69a5eb164e685a529350a  +3s on-chain, 6234ms wall
+  Base Sepolia: post 0.00065 LRT as collateral: REVERTED ("mint is paused")
+    https://sepolia.basescan.org/tx/0x374a547d9da2290097199d30d4b74784bf09c45999a96732bb1e4dde323ad9c6
+  Base Sepolia: borrow 100,000 USDC against existing LRT: REVERTED ("borrow is paused")
+    https://sepolia.basescan.org/tx/0x3af209fa8a24a15dd72cad0ddee3a6fdfd3e3b882bf65edaa2b3ccc4e39176e5
+  Unichain Sepolia: post 0.00065 LRT as collateral: REVERTED ("mint is paused")
+    https://sepolia.uniscan.xyz/tx/0xc208797bccdf05706ace96d9a24f0379bd38a411c62d355a838c06950d506ab3
+  Unichain Sepolia: borrow 100,000 USDC against existing LRT: REVERTED ("borrow is paused")
+    https://sepolia.uniscan.xyz/tx/0x11e4c2bb1ce758508ec7e9df35b145b5e1e5497d805499587ba272a33475b307
+  saved C:\Users\Admin\Desktop\projects\reactive\deployments\runs\wrseth-2026-12-01T11-32-05-669Z.json
+
+=== Replay: Resolv wstUSR (22 Mar 2026) — oracle $1.13, market $0.63
+calm: honest feeds, pools at market, markets unpaused (admin)
+  Base Sepolia pool dumps to $0.63
+  origin    https://sepolia.basescan.org/tx/0x4db4b6d6757c09c53a476d6106dc9db6ba53d642d275cd6dc60cb39bbd60b01f
+  reactive  https://lasna.reactscan.net/tx/0xbc29110da744946e048c2b17b647dd57ef94fa905b25372750eedd33a3ac106a  verdict=NONE rule=NONE fired=false
+TransactionExecutionError: The request took too long to respond.
+
+URL: https://sepolia.unichain.org/
+Request body: {"method":"eth_sendRawTransaction","params":["0x02f901f282051581b0830f424083186a00830927c0944734760c28d485796665ed53d50d51780a05d73880b901842229d0b40000000000000000000000004b0f903a7d62c81ec007e9d8ad5a4ed04f34f12b00000000000000000000000073a586568c8bc8ea0231ad5c88b6b840a2ae6a3a0000000000000000000000000000000000000000000000000000000000000bb8000000000000000000000000000000000000000000000000000000000000003c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001fffffffffffffffffffffffffffffffffff00000000000000000000000000001000000000000000000000000000000000000000000000d51064c996700fde5510000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001600000000000000000000000000000000000000000000000000000000000000000c001a0f06904bfd23c447c64881ad5d6818072dc94e3f3129984ae8bb56fc137566181a0395faecc1c0fa33adf2d64d30d3a09b86ec317822ff954a7f774db7bd0f345cc"]}
+ 
+Request Arguments:
+  chain:  Unichain Sepolia (id: 1301)
+  from:   0x30CA73e4308af04aa07B4B48fA2aF3697364407c
+  to:     0x4734760C28d485796665eD53d50d51780A05d738
+  value:  0 ETH
+  data:   0x2229d0b40000000000000000000000004b0f903a7d62c81ec007e9d8ad5a4ed04f34f12b00000000000000000000000073a586568c8bc8ea0231ad5c88b6b840a2ae6a3a0000000000000000000000000000000000000000000000000000000000000bb8000000000000000000000000000000000000000000000000000000000000003c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001fffffffffffffffffffffffffffffffffff00000000000000000000000000001000000000000000000000000000000000000000000000d51064c996700fde5510000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001600000000000000000000000000000000000000000000000000000000000000000
+  gas:    600000
+
+Details: The request timed out.
+Version: viem@2.58.8
+    at getTransactionError (C:\Users\Admin\Desktop\projects\reactive\ops\node_modules\.pnpm\viem@2.58.8_typescript@7.0.2\node_modules\viem\utils\errors\getTransactionError.ts:44:10)
+    at sendTransaction (C:\Users\Admin\Desktop\projects\reactive\ops\node_modules\.pnpm\viem@2.58.8_typescript@7.0.2\node_modules\viem\actions\wallet\sendTransaction.ts:417:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async send (C:\Users\Admin\Desktop\projects\reactive\ops\src\lib.ts:43:16)
+    at async resolv (C:\Users\Admin\Desktop\projects\reactive\ops\src\scenarios.ts:163:17)
+    at async all (C:\Users\Admin\Desktop\projects\reactive\ops\src\cli.ts:72:5) {
+  cause: TimeoutError: The request took too long to respond.
+  
+  URL: https://sepolia.unichain.org/
+  Request body: {"method":"eth_sendRawTransaction","params":["0x02f901f282051581b0830f424083186a00830927c0944734760c28d485796665ed53d50d51780a05d73880b901842229d0b40000000000000000000000004b0f903a7d62c81ec007e9d8ad5a4ed04f34f12b00000000000000000000000073a586568c8bc8ea0231ad5c88b6b840a2ae6a3a0000000000000000000000000000000000000000000000000000000000000bb8000000000000000000000000000000000000000000000000000000000000003c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001fffffffffffffffffffffffffffffffffff00000000000000000000000000001000000000000000000000000000000000000000000000d51064c996700fde5510000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001600000000000000000000000000000000000000000000000000000000000000000c001a0f06904bfd23c447c64881ad5d6818072dc94e3f3129984ae8bb56fc137566181a0395faecc1c0fa33adf2d64d30d3a09b86ec317822ff954a7f774db7bd0f345cc"]}
+  
+  Details: The request timed out.
+  Version: viem@2.58.8
+      at Object.request (C:\Users\Admin\Desktop\projects\reactive\ops\node_modules\.pnpm\viem@2.58.8_typescript@7.0.2\node_modules\viem\utils\rpc\http.ts:250:37)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async fn (C:\Users\Admin\Desktop\projects\reactive\ops\node_modules\.pnpm\viem@2.58.8_typescript@7.0.2\node_modules\viem\clients\transports\http.ts:197:19)
+      at async request (C:\Users\Admin\Desktop\projects\reactive\ops\node_modules\.pnpm\viem@2.58.8_typescript@7.0.2\node_modules\viem\clients\transports\http.ts:203:39)
+      at async withRetry.delay.count.count (C:\Users\Admin\Desktop\projects\reactive\ops\node_modules\.pnpm\viem@2.58.8_typescript@7.0.2\node_modules\viem\utils\buildRequest.ts:164:22)
+      at async attemptRetry (C:\Users\Admin\Desktop\projects\reactive\ops\node_modules\.pnpm\viem@2.58.8_typescript@7.0.2\node_modules\viem\utils\promise\withRetry.ts:67:22) {
+    details: 'The request timed out.',
+    docsPath: undefined,
+    metaMessages: [
+      'URL: https://sepolia.unichain.org/',
+      'Request body: {"method":"eth_sendRawTransaction","params":["0x02f901f282051581b0830f424083186a00830927c0944734760c28d485796665ed53d50d51780a05d73880b901842229d0b40000000000000000000000004b0f903a7d62c81ec007e9d8ad5a4ed04f34f12b00000000000000000000000073a586568c8bc8ea0231ad5c88b6b840a2ae6a3a0000000000000000000000000000000000000000000000000000000000000bb8000000000000000000000000000000000000000000000000000000000000003c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001fffffffffffffffffffffffffffffffffff00000000000000000000000000001000000000000000000000000000000000000000000000d51064c996700fde5510000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001600000000000000000000000000000000000000000000000000000000000000000c001a0f06904bfd23c447c64881ad5d6818072dc94e3f3129984ae8bb56fc137566181a0395faecc1c0fa33adf2d64d30d3a09b86ec317822ff954a7f774db7bd0f345cc"]}'
+    ],
+    shortMessage: 'The request took too long to respond.',
+    version: '2.58.8',
+    url: 'https://sepolia.unichain.org/'
+  },
+  details: 'The request timed out.',
+  docsPath: undefined,
+  metaMessages: [
+    'URL: https://sepolia.unichain.org/',
+    'Request body: {"method":"eth_sendRawTransaction","params":["0x02f901f282051581b0830f424083186a00830927c0944734760c28d485796665ed53d50d51780a05d73880b901842229d0b40000000000000000000000004b0f903a7d62c81ec007e9d8ad5a4ed04f34f12b00000000000000000000000073a586568c8bc8ea0231ad5c88b6b840a2ae6a3a0000000000000000000000000000000000000000000000000000000000000bb8000000000000000000000000000000000000000000000000000000000000003c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001fffffffffffffffffffffffffffffffffff00000000000000000000000000001000000000000000000000000000000000000000000000d51064c996700fde5510000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001600000000000000000000000000000000000000000000000000000000000000000c001a0f06904bfd23c447c64881ad5d6818072dc94e3f3129984ae8bb56fc137566181a0395faecc1c0fa33adf2d64d30d3a09b86ec317822ff954a7f774db7bd0f345cc"]}',
+    ' ',
+    'Request Arguments:',
+    '  chain:  Unichain Sepolia (id: 1301)\n' +
+      '  from:   0x30CA73e4308af04aa07B4B48fA2aF3697364407c\n' +
+      '  to:     0x4734760C28d485796665eD53d50d51780A05d738\n' +
+      '  value:  0 ETH\n' +
+      '  data:   0x2229d0b40000000000000000000000004b0f903a7d62c81ec007e9d8ad5a4ed04f34f12b00000000000000000000000073a586568c8bc8ea0231ad5c88b6b840a2ae6a3a0000000000000000000000000000000000000000000000000000000000000bb8000000000000000000000000000000000000000000000000000000000000003c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001fffffffffffffffffffffffffffffffffff00000000000000000000000000001000000000000000000000000000000000000000000000d51064c996700fde5510000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001600000000000000000000000000000000000000000000000000000000000000000\n' +
+      '  gas:    600000'
+  ],
+  shortMessage: 'The request took too long to respond.',
+  version: '2.58.8'
+}
+>>> resolv
+
+=== Replay: Resolv wstUSR (22 Mar 2026) — oracle $1.13, market $0.63
+calm: honest feeds, pools at market, markets unpaused (admin)
+  Base Sepolia pool dumps to $0.63
+  origin    https://sepolia.basescan.org/tx/0xa6977e3958708994f6ed84094865b77e7de3d473b1cf066305aba8284e109297
+  reactive  https://lasna.reactscan.net/tx/0x8a8ebebe63903dd2868d254199f3ffbfe624306333d0bd9faa7a763aeb8d3fb1  verdict=NONE rule=NONE fired=false
+  Unichain Sepolia pool dumps to $0.63
+  origin    https://sepolia.uniscan.xyz/tx/0x2ef5c61485f666b71f8b044addf176aac4a8d88162daec436fa3a656979115af
+  reactive  https://lasna.reactscan.net/tx/0xfcf589523166a00c9fbfd5c8bd0792f8ee3f4a3a6b3622a28fbc60fd29df3665  verdict=OVERVALUED rule=PEG fired=true
+  callback  https://sepolia.basescan.org/tx/0xc69277547fba2ebf6c280da131d5ceeb0515ec32152f214915441a7fe4316549  +1s on-chain, 3133ms wall
+  callback  https://sepolia.uniscan.xyz/tx/0x0b59023a0297b2f6401c807d39bcea126cc278d0fcee8ed9e455a17825566406  +3s on-chain, 4883ms wall
+  Base Sepolia: post 100,000 YUSD bought at $0.63: REVERTED ("mint is paused")
+    https://sepolia.basescan.org/tx/0xd960b6c3bb2064713042d22266e6f61050b2c85ae626109c2795b966ccc9ca9a
+  Base Sepolia: borrow 50,000 USDC: REVERTED ("borrow is paused")
+    https://sepolia.basescan.org/tx/0xc559073bbd95dedd766e5c976c90ff565e8ef6a66ac6a9b7c4b25cbb7d5e0eb5
+  Unichain Sepolia: post 100,000 YUSD bought at $0.63: REVERTED ("mint is paused")
+    https://sepolia.uniscan.xyz/tx/0x45e8fb6165859395fd60a432f9016ba78b9dfb7ee301365a721259a51e1fc7b6
+  Unichain Sepolia: borrow 50,000 USDC: REVERTED ("borrow is paused")
+    https://sepolia.uniscan.xyz/tx/0x0a63c06f98f04f46379d78215958e3c8cb702060e23e91dd76af9947481b4898
+  saved C:\Users\Admin\Desktop\projects\reactive\deployments\runs\resolv-2026-12-01T11-47-03-177Z.json
+>>> wick
+
+=== Replay: single-venue wick (USDe on Binance, 10 Oct 2025 shape)
+calm: honest feeds, pools at market, markets unpaused (admin)
+  Base Sepolia pool wicks to $0.73, Unichain pool and oracle stay at $1.13
+  origin    https://sepolia.basescan.org/tx/0x8eef88454e7f17aae1e546342bc64c7d618aefc6051c642f4cbe25c690058602
+  reactive  https://lasna.reactscan.net/tx/0xed82b4c3bf998beebcbaf26da0e20f6bc0afa6675d106001d44c7fd0210594ce  verdict=NONE rule=NONE fired=false
+  Base Sepolia: an ordinary 10 USDC borrow: SUCCEEDED
+    https://sepolia.basescan.org/tx/0x2c3a8da8efe21c4159f089c7d4c0f3bf4bf54272a5fcc1bb434ad48b926b356c
+  saved C:\Users\Admin\Desktop\projects\reactive\deployments\runs\wick-2026-12-01T11-48-09-076Z.json
+>>> cbeth
+
+=== Replay: Moonwell cbETH (15 Feb 2026) — oracle reads ~$1.12 for an ETH asset
+calm: honest feeds, pools at market, markets unpaused (admin)
+  borrower 0x7ed08A1D76b9442FDB9951f591b247Eb77B3AebD: 10 LRT in, 15,000 USDC out https://sepolia.basescan.org/tx/0x409b318207831c74ee7712eff1cda09d70efab3d378eb554bdf4cb2f05ba26e8
+  bad print $1.12 per LRT vs $3,000 on both pools
+  origin    https://sepolia.basescan.org/tx/0x1ed883075549f84028737b9116e9211ff669342a4c1c429768aa46b750fba347
+  reactive  https://lasna.reactscan.net/tx/0x35e8611a7f2d231af794b91c63d74023f242643a3d5f3509565ba9ed5eb730fa  verdict=UNDERVALUED rule=GROSS fired=true
+  callback  https://sepolia.basescan.org/tx/0xf8dea055d5e75cc7b2fd6242c300800f299395e6c18e12c215c817445e2b032d  +1s on-chain, 1853ms wall
+  callback  https://sepolia.uniscan.xyz/tx/0xa32d4f038528a2a266c8da283fecb94f1a4bb7a23b351e34622922a270214361  +2s on-chain, 3568ms wall
+  Base Sepolia: liquidate 10 USDC of the loan to seize LRT at $1.12: REVERTED ("seize is paused")
+    https://sepolia.basescan.org/tx/0xdf2d6730c7dcee30d918a790a19e932b107812c8468fd32db321cf912817abce
+  Base Sepolia: borrow 5 LRT priced at $1.12: REVERTED ("borrow is paused")
+    https://sepolia.basescan.org/tx/0x56421e8690c3deca3df4f30988d8db4cb8d37a406daf3de8f19ba7bca3bae465
+  saved C:\Users\Admin\Desktop\projects\reactive\deployments\runs\cbeth-2026-12-01T11-49-16-154Z.json
+>>> rearm
+
+=== Replay: admin unpauses while the oracle is still wrong
+calm: honest feeds, pools at market, markets unpaused (admin)
+  bad print vetoed:
+  origin    https://sepolia.basescan.org/tx/0xb55be82c703b9e43ce2a1da2679d033e7281400ce7147fbc5ed44a1e3634bfc4
+  reactive  https://lasna.reactscan.net/tx/0xf838ceffa266928404950ddc65faa2e7fe738afbdb0ed69163175f13beed46e3  verdict=OVERVALUED rule=GROSS fired=true
+  callback  https://sepolia.basescan.org/tx/0xa962bb352d61e32d86719b1ed665eda0a934116be824a3386f85590d36221db9  +0s on-chain, 1966ms wall
+  callback  https://sepolia.uniscan.xyz/tx/0xbd21bf5ba45457ba2e3df032e3d99203daa4cb263247392959864512516d5c66  +2s on-chain, 4056ms wall
+  admin unpauses USDC borrowing on Base: https://sepolia.basescan.org/tx/0xb778c30e9d1080c28f24c934458e5da15784d89e8f6361098c86bb4966bf52fe
+  origin    https://sepolia.basescan.org/tx/0xb778c30e9d1080c28f24c934458e5da15784d89e8f6361098c86bb4966bf52fe
+  reactive  https://lasna.reactscan.net/tx/0xad966bfc9c31983332119f18869c20f2d94b75bdf4ed719a5a3431253fa69eeb  verdict=OVERVALUED rule=GROSS fired=true
+  callback  https://sepolia.basescan.org/tx/0x24a54bb27b4993acffc0c7e30f8b48253d90acfa357e872c4a64eda7ee3d6c7f  +1s on-chain, 1768ms wall
+  callback  https://sepolia.uniscan.xyz/tx/0xf0b9390a541ee5792f32cfee99d1fdae855934ceb86ea96ac72a51da3a9960a3  +2s on-chain, 3519ms wall
+  Base Sepolia: borrow 100,000 USDC right after the unpause: REVERTED ("borrow is paused")
+    https://sepolia.basescan.org/tx/0x0f17a62e79c5db13dfb41b8520b58988f164373d3ffbae5e00328a18df743b0b
+  saved C:\Users\Admin\Desktop\projects\reactive\deployments\runs\rearm-2026-12-01T11-50-10-552Z.json
+>>> latency 20
+
+=== Latency: 20 full loops (Base Sepolia feed -> Lasna -> Base Sepolia + Unichain Sepolia)
+calm: honest feeds, pools at market, markets unpaused (admin)
+  loop 1/20  on-chain 1301:+3s 84532:+2s  wall 1301:4520ms 84532:2765ms
+calm: honest feeds, pools at market, markets unpaused (admin)
+  loop 2/20  on-chain 1301:+3s 84532:+2s  wall 1301:4154ms 84532:1772ms
+calm: honest feeds, pools at market, markets unpaused (admin)
+  loop 3/20  on-chain 1301:+3s 84532:+1s  wall 1301:4519ms 84532:2232ms
+calm: honest feeds, pools at market, markets unpaused (admin)
+  loop 4/20  on-chain 1301:+2s 84532:+1s  wall 1301:3389ms 84532:1969ms
+calm: honest feeds, pools at market, markets unpaused (admin)
+Error: no Checked on Lasna for 0x99426b6b35635c0b1676f54ded0bd4787df4029f797b9c25cbd2250549c4b316 within 90000ms
+    at traceLoop (C:\Users\Admin\Desktop\projects\reactive\ops\src\lib.ts:259:29)
+    at async latency (C:\Users\Admin\Desktop\projects\reactive\ops\src\scenarios.ts:280:15)
+>>> calm
+calm: honest feeds, pools at market, markets unpaused (admin)
+>>> report
+# Measured loop latency
+
+Full loops measured: **5** (origin transaction → Lasna reactive transaction → guardian callback).
+
+| Destination | p50 on-chain | p95 on-chain | p50 wall | p95 wall | max wall |
+|---|---|---|---|---|---|
+| Base Sepolia (n=5) | 1s | 2s | 1966ms | 6171ms | 6171ms |
+| Unichain Sepolia (n=5) | 2s | 3s | 4056ms | 6234ms | 6234ms |
+
+On-chain = destination block timestamp minus origin block timestamp (whole seconds).
+Wall = time the callback was first seen minus time the origin receipt was seen, polled every 250 ms.
+Lasna's block clock can read about one second behind the origin chain, so a Lasna timestamp may precede its origin; latency is always destination minus origin, never through Lasna's clock.
+
+## Mapped onto the Moonwell wrsETH exploit (Base, 4 Nov 2025)
+
+Bad print at 05:44:55 UTC on Base. A borrow is counted as blocked if it landed more than Base Sepolia's p95 on-chain loop (2s) after the print. This is a count of transactions, not a share of the $3.7M.
+
+| Time (UTC) | Seconds after print | Borrowed | With Gainsay |
+|---|---|---|---|
+| 05:44:57 | +2s | 1,206,000 cbXRP | lands before the pause |
+| 05:44:59 | +4s | 80,000 EURC | blocked (borrow paused) |
+| 05:45:01 | +6s | 73,300 EURC | blocked (borrow paused) |
+| 05:45:03 | +8s | 80,000 USDC | blocked (borrow paused) |
+| 05:45:05 | +10s | 101,000 AERO | blocked (borrow paused) |
+| 05:45:11 | +16s | 21 wstETH | blocked (borrow paused) |
+| 05:45:13 | +18s | 20.5 wstETH | blocked (borrow paused) |
+| 05:45:15 | +20s | 20.5 wstETH | blocked (borrow paused) |
+| 05:45:17 | +22s | 24 cbETH | blocked (borrow paused) |
+| 05:45:19 | +24s | 24 cbETH | blocked (borrow paused) |
+| 05:45:21 | +26s | 20 wstETH | blocked (borrow paused) |
+| 05:45:23 | +28s | 101,000 AERO | blocked (borrow paused) |
+
+**11 of 12** exploit transactions land after the pause at the measured p95.
+The one that does not is the first and largest line, 1,206,000 cbXRP at +2s: Gainsay cannot stop a borrow that lands before its own loop completes.

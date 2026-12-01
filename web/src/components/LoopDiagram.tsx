@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
 import { report } from "@/lib/evidence";
 
 function Node({ logo, logoW = 22, title, lines, accent = false }: { logo: string; logoW?: number; title: string; lines: string[]; accent?: boolean }) {
@@ -21,7 +22,7 @@ function Node({ logo, logoW = 22, title, lines, accent = false }: { logo: string
 }
 
 function Wire({ label, delay = 0, veto = false }: { label?: string; delay?: number; veto?: boolean }) {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   return (
     <div className="relative flex min-h-10 items-center md:min-h-0">
       <div className={`h-px w-full ${veto ? "bg-veto/50" : "bg-line-strong"}`} />

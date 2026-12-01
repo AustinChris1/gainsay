@@ -15,6 +15,14 @@ type Hop = { chainId: number; hash: string; blockTimestamp: number };
 type Checked = Hop & { verdict: number; rule: number; fired: boolean; oracle: number; minMarket: number; maxMarket: number; freshVenues: number };
 type Step = { id: string; label: string; status: "wait" | "live" | "done" | "skip" | "bad"; detail?: string; chainId?: number; hash?: string; ms?: number };
 
+const PLAN: Record<ScenarioId, string[]> = {
+  wrseth: ["Bad print on the Base feed", "Lasna judges: gross rule", "Base guardian pauses", "Unichain guardian pauses", "Attacker borrows: should revert"],
+  resolv: ["Base pool dumps to $0.63", "Lasna: one pool is not enough, no veto", "Unichain pool dumps too", "Lasna judges: peg rule", "Both guardians pause", "Attacker posts YUSD: should revert"],
+  cbeth: ["Feed prints $1.12 for LRT", "Lasna judges: gross rule, oracle below market", "Both guardians pause seize and LRT borrowing", "Liquidator tries: should revert"],
+  wick: ["One pool wicks to $0.73", "Lasna judges: no veto, Checked recorded", "An ordinary borrow: should go through"],
+  rearm: ["Bad print, both chains pause", "Admin lifts the borrow pause, print still bad", "The unpause makes Lasna judge again", "Both guardians pause again", "Borrow right after the unpause: should revert"],
+};
+
 const SCENARIOS: { id: ScenarioId; title: string; when: string; does: string; expect: string }[] = [
   { id: "wrseth", title: "Moonwell wrsETH", when: "Base, 4 Nov 2025", does: "The LRT feed prints 1,649,934x the market.", expect: "Gross rule: borrowing and new LRT collateral pause on both chains." },
   { id: "resolv", title: "Resolv wstUSR", when: "22 Mar 2026", does: "YUSD dumps to $0.63 on Base, then on Unichain. The oracle keeps $1.13.", expect: "The first pool alone does nothing. The second makes it a depeg: peg rule." },
@@ -363,7 +371,13 @@ export function Console() {
             </AnimatePresence>
           </div>
           <ol className="mt-4 divide-y divide-line border-y border-line" aria-live="polite">
-            {steps.length === 0 && <li className="py-6 text-sm text-dim">Pick an incident and run it. Each step appears here with its transaction and its time since the origin.</li>}
+            {steps.length === 0 &&
+              PLAN[pick].map((label, i) => (
+                <li key={label} className="grid grid-cols-[20px_1fr] items-start gap-3 py-3 text-dim">
+                  <span className="tnum mt-0.5 font-mono text-xs">{i + 1}</span>
+                  <span>{label}</span>
+                </li>
+              ))}
             {steps.map((s) => (
               <StepRow key={s.id} s={s} />
             ))}

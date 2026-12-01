@@ -47,12 +47,12 @@ export function Witness({ state, error }: { state: LiveState | null; error: stri
   return (
     <div className="relative">
       <div className="grid grid-cols-1 gap-y-6 md:grid-cols-[minmax(0,5fr)_minmax(64px,1fr)_minmax(0,5fr)] md:gap-y-0">
-        <div className="flex items-baseline justify-between border-b border-line pb-3 md:pr-6">
+        <div className="hidden items-baseline justify-between border-b border-line pb-3 md:flex md:pr-6">
           <h2 className="font-display text-lg font-semibold tracking-[-0.02em]">The oracle says</h2>
           <span className="text-xs text-muted">Chainlink-format feed, Base Sepolia</span>
         </div>
         <div className="hidden md:block" />
-        <div className="flex items-baseline justify-between border-b border-line pb-3 md:pl-6">
+        <div className="hidden items-baseline justify-between border-b border-line pb-3 md:flex md:pl-6">
           <h2 className="font-display text-lg font-semibold tracking-[-0.02em]">The market says</h2>
           <span className="text-xs text-muted">Uniswap v4 pools, live</span>
         </div>
@@ -67,14 +67,17 @@ export function Witness({ state, error }: { state: LiveState | null; error: stri
             <div key={row.key} className="contents">
               <div className="flex flex-col justify-center py-6 md:pr-6">
                 <div className="flex items-baseline gap-3">
-                  <span className="font-display text-sm font-semibold text-muted">{row.name}</span>
+                  <span className="font-display text-sm font-semibold text-muted">
+                    <span className="md:hidden">Oracle · </span>
+                    {row.name}
+                  </span>
                   <span className="text-xs text-dim">{row.detail}</span>
                 </div>
                 <LiveNumber value={oracle} className="mt-1 font-mono text-[clamp(2.4rem,5.2vw,4.25rem)] font-medium leading-none tracking-[-0.03em]" />
               </div>
-              <div className="relative flex items-center justify-start py-2 md:justify-center md:py-6">
+              <div className="relative z-10 flex items-center justify-start md:justify-center md:py-6">
                 <span
-                  className={`tnum rounded-full border px-2.5 py-1 font-mono text-xs transition-colors ${
+                  className={`tnum relative z-10 rounded-full border px-2.5 py-1 font-mono text-xs transition-colors ${
                     j && j.verdict ? "border-veto bg-veto text-ink" : "border-line-strong bg-ink text-muted"
                   }`}
                   aria-label={worst ? `Disagreement ${fmtPct(worst)}` : "Disagreement unknown"}
@@ -82,7 +85,8 @@ export function Witness({ state, error }: { state: LiveState | null; error: stri
                   {worst ? fmtPct(worst) : "..."}
                 </span>
               </div>
-              <div className="flex flex-col justify-center gap-2 py-6 md:pl-6">
+              <div className="flex flex-col justify-center gap-2 border-b border-line pb-6 md:border-0 md:py-6 md:pl-6">
+                <span className="font-display text-sm font-semibold text-muted md:hidden">Market · {row.name}</span>
                 {[
                   [BASE, mb],
                   [UNI, mu],
@@ -98,12 +102,12 @@ export function Witness({ state, error }: { state: LiveState | null; error: stri
         })}
       </div>
 
-      <div className="pointer-events-none absolute inset-y-0 left-1/2 hidden -translate-x-1/2 justify-center md:flex">
+      <div className="pointer-events-none absolute inset-y-0 left-1/2 z-0 hidden -translate-x-1/2 justify-center md:flex">
         <Spine veto={veto} className="h-full" />
       </div>
 
       <p className="mt-4 flex items-center gap-2 text-xs text-dim" aria-live="polite">
-        <span className={`h-1.5 w-1.5 rounded-full ${error ? "bg-veto" : state ? "bg-ok" : "bg-dim"}`} />
+        <span className={`h-1.5 w-1.5 rounded-full ${error || veto ? "bg-veto" : state ? "bg-ok" : "bg-dim"}`} />
         {error
           ? `Could not reach the chains: ${error}`
           : state

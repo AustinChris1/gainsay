@@ -9,7 +9,7 @@ const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrai
 export const metadata: Metadata = {
   title: { default: "Gainsay: when the market gainsays the oracle, borrowing stops", template: "%s · Gainsay" },
   description:
-    "A Reactive Network contract that compares a lending market's price feed with live Uniswap v4 pools on Base and Unichain, and pauses only the action that profits from the disagreement, on every chain, in about a second.",
+    "A Reactive Network contract that compares a lending market's price feed with live Uniswap v4 pools on Base and Unichain, and pauses the actions that profit from the disagreement, on both chains, in about a second.",
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://gainsay-three.vercel.app"),
 };
 

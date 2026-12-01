@@ -20,7 +20,8 @@ interface IComptrollerPauseGuardian {
 
 /// @title GainsayGuardian
 /// @notice Callback contract on a lending chain. It holds the comptroller's `pauseGuardian` role and carries out
-///         vetoes from `GainsayReactive`, pausing only the action that profits from the oracle being wrong:
+///         vetoes from `GainsayReactive`, pausing the actions that profit from the oracle being wrong, with the only
+///         levers Compound v2 gives a guardian (per-market mint and borrow, one global seize):
 ///
 ///         OVERVALUED (oracle above market)
 ///           - mint paused on the asset's market, so cheaply bought collateral can't be posted;

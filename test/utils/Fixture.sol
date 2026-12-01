@@ -32,6 +32,8 @@ abstract contract Fixture is Test {
 
     uint8 internal constant LRT = 1; // liquid restaking ETH (wrsETH / cbETH shape)
     uint8 internal constant YUSD = 2; // yield-bearing dollar (wstUSR / xUSD shape)
+    uint128 internal constant MIN_LIQUIDITY = 1e17;
+    uint128 internal constant DEEP = 1e18; // in-range liquidity of a normal pool in these tests
 
     address internal proxyBase = makeAddr("callbackProxyBase");
     address internal proxyUni = makeAddr("callbackProxyUni");
@@ -79,12 +81,14 @@ abstract contract Fixture is Test {
         rc.listFeed(LRT, BASE, address(mBase.fLRT), 8);
         rc.listFeed(YUSD, BASE, address(mBase.fYUSD), 8);
         // LRT/USDC and YUSD/USDC pools on both chains. LRT is token1 here to exercise both orientations.
-        rc.listVenue(LRT, BASE, POOL_MANAGER_BASE, POOL_LRT, false, 6, 18);
-        rc.listVenue(LRT, UNI, POOL_MANAGER_UNI, POOL_LRT, false, 6, 18);
-        rc.listVenue(YUSD, BASE, POOL_MANAGER_BASE, POOL_YUSD, true, 18, 6);
-        rc.listVenue(YUSD, UNI, POOL_MANAGER_UNI, POOL_YUSD, true, 18, 6);
+        rc.listVenue(LRT, BASE, POOL_MANAGER_BASE, POOL_LRT, false, 6, 18, MIN_LIQUIDITY);
+        rc.listVenue(LRT, UNI, POOL_MANAGER_UNI, POOL_LRT, false, 6, 18, MIN_LIQUIDITY);
+        rc.listVenue(YUSD, BASE, POOL_MANAGER_BASE, POOL_YUSD, true, 18, 6, MIN_LIQUIDITY);
+        rc.listVenue(YUSD, UNI, POOL_MANAGER_UNI, POOL_YUSD, true, 18, 6, MIN_LIQUIDITY);
         rc.listGuardian(BASE, address(mBase.guardian));
         rc.listGuardian(UNI, address(mUni.guardian));
+        rc.listComptroller(BASE, address(mBase.comptroller));
+        rc.listComptroller(UNI, address(mUni.comptroller));
     }
 
     function _deployMarket(address proxy_) internal returns (Market memory m) {
@@ -172,13 +176,21 @@ abstract contract Fixture is Test {
         pure
         returns (IReactive.LogRecord memory l)
     {
+        return _swapLogL(chainId_, pm_, poolId_, priceWad_, assetIsToken0_, d0_, d1_, tx_, DEEP);
+    }
+
+    function _swapLogL(uint256 chainId_, address pm_, bytes32 poolId_, uint256 priceWad_, bool assetIsToken0_, uint8 d0_, uint8 d1_, uint256 tx_, uint128 liquidity_)
+        internal
+        pure
+        returns (IReactive.LogRecord memory l)
+    {
         uint160 sqrtP = _sqrtPriceX96(priceWad_, assetIsToken0_, d0_, d1_);
         l.chainId = chainId_;
         l.contractAddress = pm_;
         l.topic0 = uint256(keccak256("Swap(bytes32,address,int128,int128,uint160,uint128,int24,uint24)"));
         l.topic1 = uint256(poolId_);
         l.topic2 = uint256(uint160(address(0xBEEF)));
-        l.data = abi.encode(int128(-1), int128(1), sqrtP, uint128(1e18), int24(0), uint24(3000));
+        l.data = abi.encode(int128(-1), int128(1), sqrtP, liquidity_, int24(0), uint24(3000));
         l.opCode = 3;
         l.txHash = tx_;
     }

@@ -34,6 +34,10 @@ contract GainsayReactive is AbstractReactive {
     /// @dev Uniswap v4 IPoolManager.Initialize
     uint256 public constant INITIALIZE_TOPIC =
         uint256(keccak256("Initialize(bytes32,address,address,uint24,int24,address,uint160,int24)"));
+    /// @dev Compound v2 Comptroller: ActionPaused(CToken cToken, string action, bool pauseState)
+    uint256 public constant ACTION_PAUSED_MARKET_TOPIC = uint256(keccak256("ActionPaused(address,string,bool)"));
+    /// @dev Compound v2 Comptroller: ActionPaused(string action, bool pauseState)
+    uint256 public constant ACTION_PAUSED_GLOBAL_TOPIC = uint256(keccak256("ActionPaused(string,bool)"));
 
     uint256 internal constant WAD = 1e18;
 
@@ -60,6 +64,8 @@ contract GainsayReactive is AbstractReactive {
         bytes32 poolId;
         uint256 priceWad; // asset price in quote, 18 decimals
         uint64 updatedAt;
+        uint128 minLiquidity; // in-range liquidity a pool needs before its price counts
+        uint128 liquidity; // in-range liquidity reported by its last Swap
     }
 
     struct Guardian {
@@ -84,7 +90,7 @@ contract GainsayReactive is AbstractReactive {
     uint256 public grossRatioWad = 10 * WAD; // 10x
     uint256 public pegBps = 300; // 3%
     uint256 public minPegVenues = 2;
-    uint256 public maxVenueAge = 1 days;
+    uint256 public maxVenueAge = 1 hours;
     uint64 public callbackGasLimit = 900_000;
 
     mapping(bytes32 key => Feed) public feeds;
@@ -92,10 +98,13 @@ contract GainsayReactive is AbstractReactive {
     mapping(uint8 assetId => bytes32[]) internal _assetFeeds;
     mapping(uint8 assetId => bytes32[]) internal _assetVenues;
     mapping(uint8 assetId => string) public assetSymbol;
-    /// @notice The verdict already reported for an asset. Cleared when prices agree again.
+    /// @notice The verdict already reported for an asset. Cleared when prices agree again, or when a market is unpaused.
     mapping(uint8 assetId => uint8) public latched;
+    /// @notice Comptrollers whose unpause events make the contract look again.
+    mapping(bytes32 key => bool) public comptrollers;
 
     Guardian[] public guardians;
+    uint8[] internal _assetIds;
 
     // ---------------------------------------------------------------- events
 
@@ -103,6 +112,9 @@ contract GainsayReactive is AbstractReactive {
     event FeedListed(uint8 indexed assetId, uint256 indexed chainId, address feed, uint8 decimals);
     event VenueListed(uint8 indexed assetId, uint256 indexed chainId, address poolManager, bytes32 poolId);
     event GuardianListed(uint256 indexed chainId, address guardian);
+    event ComptrollerListed(uint256 indexed chainId, address comptroller);
+    /// @notice A market was unpaused, so every latch was cleared and every asset judged again.
+    event Rearmed(uint256 indexed chainId, address indexed comptroller, uint256 originTxHash);
     event ParamsSet(uint256 grossRatioWad, uint256 pegBps, uint256 minPegVenues, uint256 maxVenueAge, uint64 gas);
 
     event OracleObserved(uint8 indexed assetId, uint256 indexed chainId, uint256 priceWad, uint256 originTxHash);
@@ -148,6 +160,7 @@ contract GainsayReactive is AbstractReactive {
     // ---------------------------------------------------------------- configuration (owner)
 
     function listAsset(uint8 assetId_, string calldata symbol_) external onlyOwner {
+        if (bytes(assetSymbol[assetId_]).length == 0) _assetIds.push(assetId_);
         assetSymbol[assetId_] = symbol_;
         emit AssetListed(assetId_, symbol_);
     }
@@ -172,6 +185,7 @@ contract GainsayReactive is AbstractReactive {
     }
 
     /// @notice Registers a Uniswap v4 pool and subscribes to its `Initialize` and `Swap` events.
+    /// @param minLiquidity_ In-range liquidity the pool must report before its price counts, so a thin pool can't vote.
     function listVenue(
         uint8 assetId_,
         uint256 chainId_,
@@ -179,7 +193,8 @@ contract GainsayReactive is AbstractReactive {
         bytes32 poolId_,
         bool assetIsToken0_,
         uint8 decimals0_,
-        uint8 decimals1_
+        uint8 decimals1_,
+        uint128 minLiquidity_
     ) external onlyOwner {
         bytes32 key = venueKey(chainId_, poolManager_, poolId_);
         if (venues[key].listed) revert AlreadyListed();
@@ -193,7 +208,9 @@ contract GainsayReactive is AbstractReactive {
             poolManager: poolManager_,
             poolId: poolId_,
             priceWad: 0,
-            updatedAt: 0
+            updatedAt: 0,
+            minLiquidity: minLiquidity_,
+            liquidity: 0
         });
         _assetVenues[assetId_].push(key);
 
@@ -204,6 +221,18 @@ contract GainsayReactive is AbstractReactive {
             chainId_, poolManager_, INITIALIZE_TOPIC, uint256(poolId_), REACTIVE_IGNORE, REACTIVE_IGNORE
         );
         emit VenueListed(assetId_, chainId_, poolManager_, poolId_);
+    }
+
+    /// @notice Watches a comptroller's unpause events, so lifting a pause while the prices still disagree re-vetoes.
+    function listComptroller(uint256 chainId_, address comptroller_) external onlyOwner {
+        comptrollers[feedKey(chainId_, comptroller_)] = true;
+        SYSTEM.subscribe(
+            chainId_, comptroller_, ACTION_PAUSED_MARKET_TOPIC, REACTIVE_IGNORE, REACTIVE_IGNORE, REACTIVE_IGNORE
+        );
+        SYSTEM.subscribe(
+            chainId_, comptroller_, ACTION_PAUSED_GLOBAL_TOPIC, REACTIVE_IGNORE, REACTIVE_IGNORE, REACTIVE_IGNORE
+        );
+        emit ComptrollerListed(chainId_, comptroller_);
     }
 
     /// @notice Adds a guardian. Every veto goes to every guardian, so one `react()` pauses every chain.
@@ -248,6 +277,8 @@ contract GainsayReactive is AbstractReactive {
             _onPoolPrice(log_, true);
         } else if (log_.topic0 == INITIALIZE_TOPIC) {
             _onPoolPrice(log_, false);
+        } else if (log_.topic0 == ACTION_PAUSED_MARKET_TOPIC || log_.topic0 == ACTION_PAUSED_GLOBAL_TOPIC) {
+            _onActionPaused(log_);
         }
         // Anything else falls through. Reverting here would still be billed.
     }
@@ -274,7 +305,9 @@ contract GainsayReactive is AbstractReactive {
         uint160 sqrtPriceX96;
         if (isSwap_) {
             // data: int128 amount0, int128 amount1, uint160 sqrtPriceX96, uint128 liquidity, int24 tick, uint24 fee
-            (,, sqrtPriceX96,,,) = abi.decode(log_.data, (int128, int128, uint160, uint128, int24, uint24));
+            uint128 liquidity;
+            (,, sqrtPriceX96, liquidity,,) = abi.decode(log_.data, (int128, int128, uint160, uint128, int24, uint24));
+            v.liquidity = liquidity;
         } else {
             // data: uint24 fee, int24 tickSpacing, address hooks, uint160 sqrtPriceX96, int24 tick
             (,,, sqrtPriceX96,) = abi.decode(log_.data, (uint24, int24, address, uint160, int24));
@@ -288,6 +321,24 @@ contract GainsayReactive is AbstractReactive {
         emit MarketObserved(v.assetId, log_.chainId, priceWad, log_.txHash);
 
         _evaluate(v.assetId, log_.chainId, log_.txHash);
+    }
+
+    /// @dev An admin lifting a pause clears every latch and judges every asset again, so a still-wrong price re-vetoes.
+    function _onActionPaused(LogRecord calldata log_) internal {
+        if (!comptrollers[feedKey(log_.chainId, log_.contractAddress)]) return;
+        bool pauseState;
+        if (log_.topic0 == ACTION_PAUSED_MARKET_TOPIC) {
+            (,, pauseState) = abi.decode(log_.data, (address, string, bool));
+        } else {
+            (, pauseState) = abi.decode(log_.data, (string, bool));
+        }
+        if (pauseState) return;
+
+        emit Rearmed(log_.chainId, log_.contractAddress, log_.txHash);
+        for (uint256 i; i < _assetIds.length; ++i) {
+            latched[_assetIds[i]] = Verdict.NONE;
+            _evaluate(_assetIds[i], log_.chainId, log_.txHash);
+        }
     }
 
     // ---------------------------------------------------------------- decision
@@ -348,6 +399,7 @@ contract GainsayReactive is AbstractReactive {
         for (uint256 i; i < venueKeys.length; ++i) {
             Venue storage v = venues[venueKeys[i]];
             if (v.priceWad == 0 || block.timestamp - v.updatedAt > maxVenueAge) continue;
+            if (v.liquidity < v.minLiquidity) continue; // too thin to vote
 
             j.freshVenues++;
             if (v.priceWad < j.minMarketWad) j.minMarketWad = v.priceWad;

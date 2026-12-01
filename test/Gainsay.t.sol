@@ -1,7 +1,11 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.29;
 
+import { Vm } from "forge-std/Vm.sol";
 import { Fixture } from "./utils/Fixture.sol";
+import { Comptroller } from "@compound/Comptroller.sol";
+import { CToken } from "@compound/CToken.sol";
+import { IReactive } from "@reactive/src/interfaces/IReactive.sol";
 import { MockSystem } from "./utils/MockSystem.sol";
 import { CErc20Immutable } from "@compound/CErc20Immutable.sol";
 import { CTokenInterface } from "@compound/CTokenInterfaces.sol";
@@ -264,6 +268,62 @@ contract GainsayTest is Fixture {
         mBase.comptroller._setBorrowPaused(mBase.cUSDC, false);
 
         mBase.comptroller._setBorrowPaused(mBase.cUSDC, false); // this test contract is the admin
+        assertFalse(mBase.comptroller.borrowGuardianPaused(address(mBase.cUSDC)));
+    }
+
+    // ================================================================== thin pools and unpausing
+
+    function test_thinPool_cannotVote() public {
+        // A pool pushed 10x below the oracle, but with almost no liquidity in range: ignored.
+        _react(_swapLogL(BASE, POOL_MANAGER_BASE, POOL_LRT, 300e18, false, 6, 18, 0x71, 1e15));
+        assertEq(sys.requestCount(), 0, "a thin pool must not trigger the gross rule");
+        assertEq(rc.judge(LRT).freshVenues, 1, "only the deep Unichain pool counts");
+
+        // The same price with real depth behind it is a verdict.
+        _react(_swapLogL(BASE, POOL_MANAGER_BASE, POOL_LRT, 300e18, false, 6, 18, 0x72, DEEP));
+        assertEq(sys.requestCount(), 2);
+    }
+
+    function _unpauseLog(Comptroller c_, address cToken_, uint256 chainId_) internal returns (IReactive.LogRecord memory l) {
+        vm.recordLogs();
+        c_._setBorrowPaused(CToken(cToken_), false); // this test contract is the admin
+        Vm.Log[] memory logs = vm.getRecordedLogs();
+        for (uint256 i; i < logs.length; ++i) {
+            if (logs[i].emitter == address(c_)) {
+                l.chainId = chainId_;
+                l.contractAddress = address(c_);
+                l.topic0 = uint256(logs[i].topics[0]);
+                l.data = logs[i].data;
+                l.opCode = logs[i].topics.length;
+                l.txHash = 0xadd;
+                return l;
+            }
+        }
+        revert("no ActionPaused log");
+    }
+
+    function test_unpauseWhilePriceStillWrong_reVetoes() public {
+        _oraclePrints(mBase.fLRT, _wrsEthPrint(), 1);
+        _deliverAll(0);
+        assertTrue(mBase.comptroller.borrowGuardianPaused(address(mBase.cUSDC)));
+
+        // The admin lifts the borrow pause while the feed still reads 1.6M ETH.
+        IReactive.LogRecord memory l = _unpauseLog(mBase.comptroller, address(mBase.cUSDC), BASE);
+        assertFalse(mBase.comptroller.borrowGuardianPaused(address(mBase.cUSDC)));
+        _react(l);
+
+        assertEq(sys.requestCount(), 4, "the unpause re-arms and the same react() vetoes again");
+        _deliverAll(2);
+        assertTrue(mBase.comptroller.borrowGuardianPaused(address(mBase.cUSDC)), "paused again");
+    }
+
+    function test_unpauseAfterTheFix_staysUnpaused() public {
+        _oraclePrints(mBase.fLRT, _wrsEthPrint(), 1);
+        _deliverAll(0);
+        _oraclePrints(mBase.fLRT, 3_000e8, 2); // feed fixed
+
+        _react(_unpauseLog(mBase.comptroller, address(mBase.cUSDC), BASE));
+        assertEq(sys.requestCount(), 2, "nothing to veto once the witnesses agree");
         assertFalse(mBase.comptroller.borrowGuardianPaused(address(mBase.cUSDC)));
     }
 

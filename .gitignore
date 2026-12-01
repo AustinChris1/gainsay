@@ -4,3 +4,5 @@ broadcast/*/31337/
 .env
 node_modules/
 dist/
+broadcast/*/*/dry-run/
+broadcast/**/dry-run/

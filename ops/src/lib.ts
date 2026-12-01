@@ -85,17 +85,29 @@ export function revertReason(e: unknown): string {
   return String(e);
 }
 
+/** Block timestamp with retries: public RPCs are load-balanced, so a fresh block can be missing on another node. */
+export async function blockTs(pub: PublicClient, blockNumber: bigint): Promise<number> {
+  for (let i = 0; ; i++) {
+    try {
+      return Number((await pub.getBlock({ blockNumber })).timestamp);
+    } catch (e) {
+      if (i >= 20) throw e;
+      await sleep(300);
+    }
+  }
+}
+
 export async function confirm(pub: PublicClient, chainId: number, hash: Hash, sentAt: number): Promise<Sent> {
   const receipt = await pub.waitForTransactionReceipt({ hash, pollingInterval: 200, timeout: 120_000 });
   const minedAt = now();
-  const block = await pub.getBlock({ blockNumber: receipt.blockNumber });
+  const ts = await blockTs(pub, receipt.blockNumber);
   return {
     chainId,
     hash,
     receipt,
     sentAt,
     minedAt,
-    blockTimestamp: Number(block.timestamp),
+    blockTimestamp: ts,
     reverted: receipt.status !== "success",
   };
 }
@@ -226,11 +238,10 @@ export async function traceLoop(
       const hit = logs.find((l) => l.args.originTxHash === originId);
       if (hit) {
         const seenAt = now();
-        const blk = await rc.pub.getBlock({ blockNumber: hit.blockNumber! });
         trace.checked = {
           chainId: lasna.id,
           hash: hit.transactionHash!,
-          blockTimestamp: Number(blk.timestamp),
+          blockTimestamp: await blockTs(rc.pub, hit.blockNumber!),
           seenAt,
           verdict: Number(hit.args.verdict),
           rule: Number(hit.args.rule),
@@ -266,8 +277,7 @@ export async function traceLoop(
           const hit = logs.find((l) => l.args.originTxHash === originId);
           if (hit) {
             const seenAt = now();
-            const blk = await ctx.pub.getBlock({ blockNumber: hit.blockNumber! });
-            trace.vetoes.push({ chainId, hash: hit.transactionHash!, blockTimestamp: Number(blk.timestamp), seenAt, guardian: ctx.dep.guardian });
+            trace.vetoes.push({ chainId, hash: hit.transactionHash!, blockTimestamp: await blockTs(ctx.pub, hit.blockNumber!), seenAt, guardian: ctx.dep.guardian });
             return;
           }
           c = head + 1n;

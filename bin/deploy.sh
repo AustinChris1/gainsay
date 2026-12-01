@@ -26,13 +26,13 @@ echo "reactive: $REACTIVE_ADDR"
 
 if [ ! -f deployments/84532.json ]; then
   echo "== 2/4 Base Sepolia"
-  REACTIVE_ADDR=$REACTIVE_ADDR CALLBACK_PROXY=$BASE_PROXY POOL_MANAGER=$BASE_PM \
+  REACTIVE_ADDR=$REACTIVE_ADDR CALLBACK_PROXY=$BASE_PROXY POOL_MANAGER=$BASE_PM GUARDIAN_FUNDING=10000000000000000 \
     forge script script/DeployChain.s.sol --rpc-url "$BASE_SEPOLIA_RPC" --broadcast --slow
 fi
 
 if [ ! -f deployments/1301.json ]; then
   echo "== 3/4 Unichain Sepolia"
-  REACTIVE_ADDR=$REACTIVE_ADDR CALLBACK_PROXY=$UNI_PROXY POOL_MANAGER=$UNI_PM \
+  REACTIVE_ADDR=$REACTIVE_ADDR CALLBACK_PROXY=$UNI_PROXY POOL_MANAGER=$UNI_PM GUARDIAN_FUNDING=1000000000000000 \
     forge script script/DeployChain.s.sol --rpc-url "$UNICHAIN_SEPOLIA_RPC" --broadcast --slow
 fi
 

@@ -33,12 +33,16 @@ contract ConfigureReactive is Script {
 
         rc.listFeed(LRT, chainId, vm.parseJsonAddress(j_, ".feedLRT"), 8);
         rc.listFeed(YUSD, chainId, vm.parseJsonAddress(j_, ".feedYUSD"), 8);
-        _venue(j_, ".lrtPool", LRT, chainId, pm);
-        _venue(j_, ".yusdPool", YUSD, chainId, pm);
+        // Floors at half of each pool's seeded full-range liquidity (DeployChain: ~9.1e15 LRT, ~4.7e17 YUSD).
+        _venue(j_, ".lrtPool", LRT, chainId, pm, 4e15);
+        _venue(j_, ".yusdPool", YUSD, chainId, pm, 2e17);
         rc.listGuardian(chainId, vm.parseJsonAddress(j_, ".guardian"));
+        rc.listComptroller(chainId, vm.parseJsonAddress(j_, ".comptroller"));
     }
 
-    function _venue(string memory j_, string memory k_, uint8 assetId_, uint256 chainId_, address pm_) internal {
+    function _venue(string memory j_, string memory k_, uint8 assetId_, uint256 chainId_, address pm_, uint128 minLiquidity_)
+        internal
+    {
         rc.listVenue(
             assetId_,
             chainId_,
@@ -46,7 +50,8 @@ contract ConfigureReactive is Script {
             vm.parseJsonBytes32(j_, string.concat(k_, ".id")),
             vm.parseJsonBool(j_, string.concat(k_, ".assetIsToken0")),
             uint8(vm.parseJsonUint(j_, string.concat(k_, ".decimals0"))),
-            uint8(vm.parseJsonUint(j_, string.concat(k_, ".decimals1")))
+            uint8(vm.parseJsonUint(j_, string.concat(k_, ".decimals1"))),
+            minLiquidity_
         );
     }
 }

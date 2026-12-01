@@ -2,7 +2,7 @@ import { formatEther, parseEther } from "viem";
 import { faucetAbi, systemAbi } from "./abi.js";
 import { BASE, UNI, account, clients, lasna, lending, reactive } from "./config.js";
 import { baseSepolia, unichainSepolia } from "viem/chains";
-import { calm, cbEth, latency, prepare, resolv, wick, wrsEth } from "./scenarios.js";
+import { calm, cbEth, latency, prepare, rearm, resolv, wick, wrsEth } from "./scenarios.js";
 import { report } from "./report.js";
 import { depositToUnichain, relayToSepolia, sepoliaBalance } from "./bridge.js";
 
@@ -65,12 +65,14 @@ const commands: Record<string, () => Promise<unknown>> = {
   resolv,
   wick,
   cbeth: cbEth,
+  rearm,
   latency: () => latency(Number(arg ?? 20)),
   all: async () => {
     await wrsEth();
     await resolv();
     await wick();
     await cbEth();
+    await rearm();
     await latency(Number(arg ?? 20));
     await calm();
     report();

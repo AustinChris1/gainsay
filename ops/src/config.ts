@@ -93,7 +93,7 @@ function rpc(chain: Chain): string {
 }
 
 export function clients(chain: Chain, acct = account()) {
-  const transport = http(rpc(chain), { retryCount: 5, retryDelay: 300 });
+  const transport = http(rpc(chain), { retryCount: 5, retryDelay: 300, timeout: 30_000 });
   const pub = createPublicClient({ chain, transport, pollingInterval: 250 }) as PublicClient;
   const wallet = createWalletClient({ chain, transport, account: acct });
   return { pub, wallet };

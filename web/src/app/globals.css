@@ -1,26 +1,90 @@
 @import "tailwindcss";
 
+@theme {
+  --color-ink: #0e1116;
+  --color-ink-2: #151a22;
+  --color-ink-3: #1d2430;
+  --color-paper: #f4f1ea;
+  --color-paper-2: #e9e4d8;
+  --color-muted: #a3aab4;
+  --color-dim: #727a86;
+  --color-line: rgb(244 241 234 / 0.12);
+  --color-line-strong: rgb(244 241 234 / 0.24);
+  --color-veto: #ff6b42;
+  --color-veto-deep: #c2401c;
+  --color-chain-base: #6e8bff;
+  --color-chain-uni: #e04db8;
+  --color-ok: #7fd1a8;
+
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  scrollbar-color: var(--color-ink-3) var(--color-ink);
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  caret-color: var(--color-veto);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-veto);
+  color: var(--color-ink);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ink);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-ink-3);
+  border: 2px solid var(--color-ink);
+  border-radius: 8px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-veto);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+a {
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+.paper ::selection {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

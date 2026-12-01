@@ -55,7 +55,7 @@ export function report() {
   lines.push(`Full loops measured: **${loops.length}** (origin transaction → Lasna reactive transaction → guardian callback).`, "");
   lines.push("| Destination | p50 on-chain | p95 on-chain | p50 wall | p95 wall | max wall |", "|---|---|---|---|---|---|");
 
-  let worstP95 = 0;
+  let baseP95 = 0;
   for (const [chainId, name] of [[BASE, "Base Sepolia"], [UNI, "Unichain Sepolia"]] as const) {
     const sec = loops.map((l) => l.onChainSeconds?.[chainId]).filter((x): x is number => x !== undefined);
     const ms = loops.map((l) => l.wallMs?.[chainId]).filter((x): x is number => x !== undefined);
@@ -68,7 +68,7 @@ export function report() {
       maxms: Math.max(...ms),
     };
     stats[name] = row;
-    worstP95 = Math.max(worstP95, row.p95s);
+    if (chainId === BASE) baseP95 = row.p95s;
     lines.push(`| ${name} (n=${row.n}) | ${row.p50s}s | ${row.p95s}s | ${row.p50ms}ms | ${row.p95ms}ms | ${row.maxms}ms |`);
   }
 
@@ -76,22 +76,25 @@ export function report() {
     "",
     "On-chain = destination block timestamp minus origin block timestamp (whole seconds).",
     "Wall = time the callback was first seen minus time the origin receipt was seen, polled every 250 ms.",
+    "Lasna's block clock can read about one second behind the origin chain, so a Lasna timestamp may precede its origin; latency is always destination minus origin, never through Lasna's clock.",
     "",
     "## Mapped onto the Moonwell wrsETH exploit (Base, 4 Nov 2025)",
     "",
-    `Bad print at 05:44:55 UTC. A borrow is counted as blocked if it landed more than the p95 on-chain loop (${worstP95}s) after the print.`,
+    `Bad print at 05:44:55 UTC on Base. A borrow is counted as blocked if it landed more than Base Sepolia's p95 on-chain loop (${baseP95}s) after the print. This is a count of transactions, not a share of the $3.7M.`,
     "",
     "| Time (UTC) | Seconds after print | Borrowed | With Gainsay |",
     "|---|---|---|---|",
   );
   let blocked = 0;
   for (const tx of MOONWELL) {
-    const ok = tx.offset > worstP95;
+    const ok = tx.offset > baseP95;
     if (ok) blocked++;
     lines.push(`| ${tx.at} | +${tx.offset}s | ${tx.borrowed} | ${ok ? "blocked (borrow paused)" : "lands before the pause"} |`);
   }
+  const first = MOONWELL.find((t) => t.offset <= baseP95);
   lines.push("", `**${blocked} of ${MOONWELL.length}** exploit transactions land after the pause at the measured p95.`);
-  stats.moonwell = { blocked, total: MOONWELL.length, thresholdSeconds: worstP95 };
+  if (first) lines.push(`The one that does not is the first and largest line, ${first.borrowed} at +${first.offset}s: Gainsay cannot stop a borrow that lands before its own loop completes.`);
+  stats.moonwell = { blocked, total: MOONWELL.length, thresholdSeconds: baseP95, chain: "Base Sepolia", missed: first ?? null };
 
   writeFileSync(resolve(ROOT, "deployments", "report.json"), JSON.stringify(stats, null, 2));
   writeFileSync(resolve(ROOT, "LATENCY.md"), lines.join("\n") + "\n");

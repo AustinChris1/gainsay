@@ -1,0 +1,24 @@
+{
+  "loops": 24,
+  "Base Sepolia": {
+    "n": 24,
+    "p50s": 1,
+    "p95s": 2,
+    "p50ms": 2217,
+    "p95ms": 2768,
+    "maxms": 3082
+  },
+  "Unichain Sepolia": {
+    "n": 24,
+    "p50s": 2,
+    "p95s": 3,
+    "p50ms": 3539,
+    "p95ms": 4177,
+    "maxms": 4286
+  },
+  "moonwell": {
+    "blocked": 11,
+    "total": 12,
+    "thresholdSeconds": 3
+  }
+}

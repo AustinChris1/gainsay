@@ -239,6 +239,33 @@ export async function cbEth() {
   return save("cbeth", { scenario: "cbETH", borrower: borrowerAcct.address, trace, attempts });
 }
 
+/** An admin lifts the borrow pause while the bad print is still live: the unpause itself re-arms and re-vetoes. */
+export async function rearm() {
+  console.log("\n=== Replay: admin unpauses while the oracle is still wrong");
+  await calm({ touch: true });
+  const [base] = chains();
+
+  let from = await marks();
+  const print = await send(base, { to: base.dep.feedLRT, abi: priceFeedAbi, functionName: "postAnswer", args: [feedAnswer(WRSETH_BAD)] });
+  const t1 = await traceLoop(print, from, { expectFire: true });
+  console.log("  bad print vetoed:");
+  printTrace(t1);
+
+  from = await marks();
+  const unpause = await send(base, { to: base.dep.comptroller, abi: comptrollerAbi, functionName: "_setBorrowPaused", args: [base.dep.cUSDC, false] });
+  console.log(`  admin unpauses USDC borrowing on Base: ${link(BASE, unpause.hash)}`);
+  const t2 = await traceLoop(unpause, from, { expectFire: true });
+  printTrace(t2);
+
+  const attempts = [
+    attempt(
+      "Base Sepolia: borrow 100,000 USDC right after the unpause",
+      await sendExpectingRevert(base, { to: base.dep.cUSDC, abi: cTokenAbi, functionName: "borrow", args: [parseUnits("100000", 6)] }),
+    ),
+  ];
+  return save("rearm", { scenario: "unpause re-veto", trace: t1, secondPool: t2, attempts });
+}
+
 // ---------------------------------------------------------------- latency series
 
 /** N full loops: bad print on Base -> Lasna -> both guardians. Restores between loops. */

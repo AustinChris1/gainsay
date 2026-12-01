@@ -73,7 +73,7 @@ export function Witness({ state, error }: { state: LiveState | null; error: stri
                   </span>
                   <span className="text-xs text-dim">{row.detail}</span>
                 </div>
-                <LiveNumber value={oracle} className="mt-1 font-mono text-[clamp(2.4rem,5.2vw,4.25rem)] font-medium leading-none tracking-[-0.03em]" />
+                <LiveNumber value={oracle} className={`mt-1 block truncate font-mono font-medium leading-none tracking-[-0.03em] ${oracle !== null && oracle >= 1e6 ? "text-[clamp(1.6rem,3vw,2.6rem)]" : "text-[clamp(2.4rem,5.2vw,4.25rem)]"}`} />
               </div>
               <div className="relative z-10 flex items-center justify-start md:justify-center md:py-6">
                 <span

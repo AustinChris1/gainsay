@@ -33,6 +33,7 @@ export function AppBar({ state }: { state: LiveState | null }) {
             ["#replay", "Replay"],
             ["#wallet", "Your wallet"],
             ["#activity", "Activity"],
+            ["/docs", "Docs"],
           ].map(([href, label]) => (
             <a key={href} href={href} className="rounded-full px-3 py-1.5 text-muted transition-colors hover:bg-ink-2 hover:text-paper">
               {label}

@@ -17,6 +17,9 @@ export function Nav({ active }: { active?: "home" | "live" }) {
           >
             Proof
           </Link>
+          <Link href="/docs" className="hidden rounded-full px-3 py-2 text-muted transition-colors hover:text-paper sm:inline-flex">
+            Docs
+          </Link>
           <a
             href={REPO}
             target="_blank"

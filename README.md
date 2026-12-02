@@ -64,6 +64,7 @@ All transactions are on public testnets. Full records: [`deployments/runs/`](dep
 
 | Step | Transaction |
 |---|---|
+| Origin: bad print on the Base Sepolia feed | [0x96d4e802…](https://sepolia.basescan.org/tx/0x96d4e8022850148be37ec511ba3ff2db8517d44e3456aee003cbcb78e7e3763e) |
 | Lasna `react()` | [0x730c53e3…](https://lasna.reactscan.net/tx/0x730c53e3536044e9bba2a9bfc339f62000afd4786292c84f293aa8be75abaa07) |
 | Base guardian veto | [0x5201a159…](https://sepolia.basescan.org/tx/0x5201a159731e7ee98cf189d8f106e647d670fa18402e2fed0404afd6b9a9017e) |
 | Unichain guardian veto | [0xd9205d38…](https://sepolia.uniscan.xyz/tx/0xd9205d38e643cad3e81096ddbf7ada64b935c3468bb69a5eb164e685a529350a) |
@@ -114,6 +115,10 @@ GainsayReactive and both GainsayGuardians are source-verified on [Sourcify](http
 - **It pauses with the levers Compound v2 has:** per-market mint and borrow, one global seize. An overpriced asset pauses borrowing on every market; an underpriced one pauses every liquidation until an admin lifts it. Protocols with per-collateral controls could narrow this.
 - **The price feed is a stand-in.** Nobody runs a Chainlink feed for test tokens, so the operator posts it; it emits Chainlink's exact `AnswerUpdated` event. Tokens and markets are test deployments; the pools are on the canonical v4 PoolManagers. Testnet only, unaudited.
 
+## License
+
+MIT for the code in this repository ([LICENSE](LICENSE)); everything under `lib/` keeps its upstream license.
+
 ## Repository
 
 | Path | What |
@@ -126,6 +131,10 @@ GainsayReactive and both GainsayGuardians are source-verified on [Sourcify](http
 | [`web/`](web) | Next.js site and live console (Vercel) |
 
 ```bash
+# clone with dependencies (lib/ holds git submodules)
+git clone --recurse-submodules https://github.com/AustinChris1/gainsay
+cd gainsay   # or, in an existing clone: git submodule update --init --recursive
+
 # contracts
 forge test
 

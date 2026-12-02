@@ -19,11 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Scope: this license covers the code written for Gainsay: src/, test/, script/,
-bin/, ops/ and web/. Everything under lib/ is third-party code (Compound v2,
-Uniswap v4-core and its solmate dependency, Reactive Network's reactive-lib-omni,
-forge-std) and stays under its own upstream license. The chain and protocol logos
-in web/public/logos belong to their owners (see web/public/logos/SOURCES.md).

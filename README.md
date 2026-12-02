@@ -117,7 +117,7 @@ GainsayReactive and both GainsayGuardians are source-verified on [Sourcify](http
 
 ## License
 
-MIT for the code in this repository ([LICENSE](LICENSE)); everything under `lib/` keeps its upstream license.
+MIT ([LICENSE](LICENSE)) for the code written for Gainsay: `src/`, `test/`, `script/`, `bin/`, `ops/` and `web/`. Everything under `lib/` (Compound v2, Uniswap v4-core and its solmate dependency, reactive-lib-omni, forge-std) keeps its upstream license. Chain and protocol logos belong to their owners ([sources](web/public/logos/SOURCES.md)).
 
 ## Repository
 
@@ -131,9 +131,10 @@ MIT for the code in this repository ([LICENSE](LICENSE)); everything under `lib/
 | [`web/`](web) | Next.js site and live console (Vercel) |
 
 ```bash
-# clone with dependencies (lib/ holds git submodules)
-git clone --recurse-submodules https://github.com/AustinChris1/gainsay
-cd gainsay   # or, in an existing clone: git submodule update --init --recursive
+# clone, then fetch the dependencies in lib/ (git submodules)
+git clone https://github.com/AustinChris1/gainsay && cd gainsay
+git submodule update --init
+git -C lib/v4-core submodule update --init lib/solmate
 
 # contracts
 forge test

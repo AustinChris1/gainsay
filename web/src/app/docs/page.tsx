@@ -27,7 +27,7 @@ const TOC: TocItem[] = [
 
 function H2({ id, children }: { id: string; children: React.ReactNode }) {
   return (
-    <h2 id={id} className="scroll-mt-24 border-t border-line pt-12 font-display text-[1.9rem] font-bold tracking-[-0.03em] first:border-0 first:pt-0">
+    <h2 id={id} className="mt-14 scroll-mt-24 border-t border-line pt-12 font-display text-[1.9rem] font-bold tracking-[-0.03em] first:border-0 first:pt-0">
       <a href={`#${id}`} className="hover:text-veto">
         {children}
       </a>

@@ -6,7 +6,7 @@ Gainsay is a Reactive Network contract that watches a lending market's price fee
 
 - **Live site:** https://gainsay-three.vercel.app (live console: https://gainsay-three.vercel.app/live, every button sends real testnet transactions; one replay at a time, and only the visitor who started a replay can continue or reset it before it goes quiet)
 - **Track:** Every Second Counts (Base Sepolia, Unichain Sepolia, Reactive Lasna)
-- **Demo video:** _link added at submission_
+- **Demo video:** https://youtu.be/QukWYo89Ji8
 
 <p align="center"><img src="web/src/app/icon.svg" width="72" alt="Gainsay mark: one price splits into two readings and a bar comes down where they part"></p>
 

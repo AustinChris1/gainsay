@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { LIMITS } from "@/lib/evidence";
-import { REPO } from "@/lib/config";
+import { REPO, VIDEO } from "@/lib/config";
 import { Mark } from "./Mark";
 
 export function Limits() {
@@ -49,6 +49,14 @@ export function Footer() {
               className="inline-flex h-12 items-center gap-2 rounded-full border border-line-strong px-6 text-paper transition-colors hover:border-paper"
             >
               Source on GitHub <ArrowUpRight size={18} aria-hidden />
+            </a>
+            <a
+              href={VIDEO}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex h-12 items-center gap-2 rounded-full border border-line-strong px-6 text-paper transition-colors hover:border-paper"
+            >
+              Demo video <ArrowUpRight size={18} aria-hidden />
             </a>
           </div>
         </div>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Radio } from "lucide-react";
 import { Wordmark } from "./Mark";
-import { REPO } from "@/lib/config";
+import { REPO, VIDEO } from "@/lib/config";
 
 export function Nav({ active }: { active?: "home" | "live" }) {
   return (
@@ -20,6 +20,14 @@ export function Nav({ active }: { active?: "home" | "live" }) {
           <Link href="/docs" className="hidden rounded-full px-3 py-2 text-muted transition-colors hover:text-paper sm:inline-flex">
             Docs
           </Link>
+          <a
+            href={VIDEO}
+            target="_blank"
+            rel="noreferrer"
+            className="hidden items-center gap-1 rounded-full px-3 py-2 text-muted transition-colors hover:text-paper md:inline-flex"
+          >
+            Video <ArrowUpRight size={14} aria-hidden />
+          </a>
           <a
             href={REPO}
             target="_blank"

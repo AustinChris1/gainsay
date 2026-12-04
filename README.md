@@ -8,6 +8,15 @@ Gainsay is a Reactive Network contract that watches a lending market's price fee
 - **Track:** Every Second Counts (Base Sepolia, Unichain Sepolia, Reactive Lasna)
 - **Demo video:** https://youtu.be/QukWYo89Ji8
 
+### For judges: where each criterion is answered
+
+| Criterion | Where to look |
+|---|---|
+| **Execution** | [Full loop with hashes](#proof): origin print on Base → `react()` on Lasna → guardian callbacks on Base **and** Unichain. Or press *Run* in the [live console](https://gainsay-three.vercel.app/live) and watch a fresh loop land. |
+| **Integration** | The decision is made on-chain in [`judge()`](src/reactive/GainsayReactive.sol): the reactive contract subscribes to 5 event types (price feed, pool swaps and initializations, both comptroller pause events) on 2 chains, keeps per-pool freshness and liquidity state, applies two rules, calls back to 2 chains, and re-vetoes when an admin unpauses too early. |
+| **Usefulness** | Three real oracle losses (Moonwell wrsETH $3.7M, Moonwell cbETH $1.78M, Resolv over $10M) replayed live; [mapped onto Moonwell's 12 exploit borrows](#proof), 11 or 12 revert in 40 of 41 loops. |
+| **Craft** | 22 Foundry tests against real Compound v2, contracts verified on Sourcify, [docs](https://gainsay-three.vercel.app/docs), [`LATENCY.md`](LATENCY.md) with the slow loop left in, and an honest [limits section](#what-it-does-not-do). |
+
 <p align="center"><img src="web/src/app/icon.svg" width="72" alt="Gainsay mark: one price splits into two readings and a bar comes down where they part"></p>
 
 The mark: one price splits into two readings, and a bar comes down where they part.

@@ -32,6 +32,7 @@ export const VERDICT = ["None", "Oracle above market", "Oracle below market"] as
 export const RULE = ["None", "Gross", "Peg"] as const;
 
 export const REPO = "https://github.com/AustinChris1/gainsay";
+export const VIDEO = "https://youtu.be/QukWYo89Ji8";
 
 // Rule parameters as deployed (GainsayReactive defaults).
 export const PARAMS = { grossRatio: 10, pegBps: 300, minPegVenues: 2 } as const;

@@ -1,6 +1,6 @@
 # Gainsay site
 
-The landing page and live console for Gainsay. Live at https://gainsay-three.vercel.app. See the [root README](../README.md) for the project.
+The landing page, live console and docs for Gainsay. Live at https://gainsay-three.vercel.app. See the [root README](../README.md) for the project.
 
 ```bash
 pnpm install

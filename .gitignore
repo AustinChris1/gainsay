@@ -9,3 +9,14 @@ broadcast/**/dry-run/
 ops/node_modules/
 .impeccable/review/
 deployments/.dev.log
+
+# Local only: design notes, tool context, demo script, Foundry broadcast records
+DESIGN.md
+PRODUCT.md
+DEMO_SCRIPT.md
+.impeccable/
+web/AGENTS.md
+web/CLAUDE.md
+CLAUDE.md
+broadcast/
+*.local.md
